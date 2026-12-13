@@ -264,6 +264,10 @@ Here is an example of what the response for the [`settemp`](#settemp) command ca
 | `#!json "offset":0.0` | Configured temperature offset for calibration. |
 | `#!json "profiledayset":4` | The day or group of days the profile was set for (`0` ... `9`). Result of the [`setprofile`](#setprofile) command. |
 | `#!json "profileday<n>":"17.0-07:00,`<br>`23.0-10:00,17.0-17:00,`<br>`21.0-23:00,17.0-24:00"` | The temperature profile for the requested day, where `<n>` ranges from `0` to `6`. Result of the [`reqprofile`](#reqprofile) command. |
+| `#!json "Btn1":0` | Wheel button state (when TRV is locked): [^②^](#custom-firmware)<br>`0` = released, `1` = short press, `4` = long press, `128` = held |
+| `#!json "Btn2":1` | Left button state (when TRV is locked): [^②^](#custom-firmware)<br>`0` = released, `1` = short press, `4` = long press, `128` = held |
+| `#!json "Btn3":4` | Right button state (when TRV is locked): [^②^](#custom-firmware)<br>`0` = released, `1` = short press, `4` = long press, `128` = held |
+| `#!json "Wheel":-1` | Rotary wheel movement (when TRV is locked): [^②^](#custom-firmware)<br>`0` = idle, `>0` = steps clockwise, `<0` = steps counter-clockwise |
 
 ## Control Examples
 
