@@ -110,17 +110,17 @@ with all linker files
 `#define USE_UFILESYS` 
 
 
-#### script init error codes
+#### script init information and error codes
 after initialization the script reports some info in the console e.g:  
 `00:00:00.043 SCR: nv=15, tv=1, vns=83, vmem=895, smem=8192, gmem=588, pmem=0, tmem=9758`
-nv = number of used variables in total (numeric and strings)  
-tv = number of used string variables  
-vns = total size of name strings in bytes (may not exceed 256) or #define SCRIPT_LARGE_VNBUFF extents the size to 4095 (default)  
-vmem = used heap ram by the script (psram if available)  
-smem = used script (text) memory (psram if available)  
-gmem = used script global static memory 
-pmem = used script permanent memory  
-tmem = used script memory total  
+- nv = number of used variables in total (numeric and strings)  
+- tv = number of used string variables  
+- vns = total size of name strings in bytes (may not exceed 256) or #define SCRIPT_LARGE_VNBUFF - extents the size to 4095 (default)  
+- vmem = used heap ram by the script (psram if available)  
+- smem = used script (text) memory (psram if available)  
+- gmem = used script global static memory
+- pmem = used script permanent memory  
+- tmem = used script memory total  
 
 if the script init fails an error code is reported:    
 -1 = syntax error in section >D
