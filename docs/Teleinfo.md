@@ -126,7 +126,7 @@ Since we know (because it's on teleinfo frame) the current contract we can displ
 
 ### Default data
 
-If configuration is left by default (and if you have configured MQTT of course) you will receive a frame each time telemtry happens (menu **configuration -> configure logging -> telemetry period**) which is by default every 5 minutes.
+If configuration is left by default (and if you have configured MQTT of course) you will receive a frame each time telemetry happens (menu **configuration -> configure logging -> telemetry period**) which is by default every 5 minutes.
 
 You can check on console, the frame received is sent every 5 minutes under `SENSOR` topic as a JSON string. This frame as all default tasmota fields and also a object ENERGY related to tasmota Energy module.
 
