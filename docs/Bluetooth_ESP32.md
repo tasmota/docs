@@ -213,9 +213,9 @@ rule1 on System#Boot do backlog MI32key 00112233445566778899AABBCCDDEEFF11223344
 
 #### WZ-KR220IBLE-310
 
-These bluetooth switches are NOT Xiaomi branded devices and do not use encryption. They are normally be found in combination with a Tuya relay module and avaialble in 1 2 or 3 button versions.  
+These bluetooth switches are NOT Xiaomi branded devices and do not use encryption. They are normally be found in combination with a Tuya relay module and available in 1 2 or 3 button versions.  
 Also known as bluetooth remote controls.
-All of these switches use the same source MAC address (C1A2A3A4A5A6). To be able to distinguish individual switchs and buttons, the end of the MAC address is replaced with the unique switch_id.
+All of these switches use the same source MAC address (C1A2A3A4A5A6). To be able to distinguish individual switches and buttons, the end of the MAC address is replaced with the unique switch_id.
 Thus you can use BLEAlias to name individual switches and monitor for the button presses.
 
 To use these switches, you also need to set a few other MI32 options
@@ -223,7 +223,7 @@ To use these switches, you also need to set a few other MI32 options
 option|meaning
 :---|:---
 BLEAddrFilter 1|So BLE can see address, any value greater than 0 
-MI32Option1 1|Stops button press occuring at TELEPERIOD times
+MI32Option1 1|Stops button press occurring at TELEPERIOD times
 MI32Option2 2|Sends message on button press
 
 !!! tip

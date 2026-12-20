@@ -1627,7 +1627,7 @@ Function|Parameters and details
 :---|:---
 read<a class="cmnd" id="flash_read"></a>|`flash.read(address:int[, length:int]) -> bytes()`<br>Reads bytes from an absolute address from the flash and returns a `bytes()` object. If `length` is omitted, the size is 4KB (4096 bytes)
 write<a class="cmnd" id="flash_write"></a>|`flash.write(address:int, content:bytes [, no_erase:bool]) -> nil`<br>Writes a `bytes` object to flash. It is generally better to do 4KB aligned writes.<br>By default, the 4KB page is first erased and the content is written back to it. This call handles automatically writes non-aligned to 4KB boundaries<br>If `no_erase` is `true`, content is written without erasing, which can be useful when writing a small number of bytes from previously erased pages<br>Flash contains all ones when erased, and writing to flash can only turn `1` to `0`. Erasing flash causes wear leveling and reduces the lifetime of flash.
-erase<a class="cmnd" id="flash_erase"></a>|`flash.erase(address:int, length:int) -> nil`<br>Erases flash pages. `address` and `lenght` must be 4KB aligned, i.e. multiples of `4096`
+erase<a class="cmnd" id="flash_erase"></a>|`flash.erase(address:int, length:int) -> nil`<br>Erases flash pages. `address` and `length` must be 4KB aligned, i.e. multiples of `4096`
 id<a class="cmnd" id="flash_id"></a>|`flash.id() -> int`<br>Returns the 32-bit flash identifier
 size<a class="cmnd" id="flash_size"></a>|`flash.size() -> int`<br>Returns the size of flash in bytes
 current_ota<a class="cmnd" id="flash_current_ota"></a>|`flash.current_ota() -> int`<br>Returns the number of the partition Tasmota is running from, typically `0` or `1`, or `-1` for safeboot. With safeboot layout, it is always `0`

@@ -76,6 +76,6 @@ If you look at the properties, you will see it automatically defined the Host na
 
 ![image](https://user-images.githubusercontent.com/15837044/117377776-a831d700-ae99-11eb-8ef7-e30dd725f4b3.png)
 
-In the IoT Central Application, you can see the telemtry data:
+In the IoT Central Application, you can see the telemetry data:
 
 ![image](https://user-images.githubusercontent.com/15837044/117377864-d8797580-ae99-11eb-8c1c-805a80ac9b15.png)
