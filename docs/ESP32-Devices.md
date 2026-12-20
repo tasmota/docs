@@ -161,6 +161,8 @@ After reboot, use command `Status 0` to see the Ethernet adapter's MAC and IP ad
 
 By default, DHCP will be used.
 
+If the Ethernet link is unstable (for example SPI lines running through stacked modules), lower the SPI clock with [`EthSpiFreq`](Commands.md#ethspifreq), e.g. `EthSpiFreq 8`.
+
 This configuration enables the Tasmota web interface to be accessed via both the Ethernet and WiFi adapters. 
 No changes are needed to use the POE feature, just add the POE board.
 
