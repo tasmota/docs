@@ -337,7 +337,7 @@ After successful authentication the script will save the MAC and the IRK to the 
 There are several ways to manage and save your configuration.
 
 1. Do it on the device
-Starting after a fresh install the driver will not find a configuration file and begins to search for every BLE device, that it can unterstand. Thus after a while all BLE sensors in sight should have been added to the non-persistent internal memory.
+Starting after a fresh install the driver will not find a configuration file and begins to search for every BLE device, that it can understand. Thus after a while all BLE sensors in sight should have been added to the non-persistent internal memory.
 You can save them with command `MI32CFG`, which will create a JSON-file named 'mi32cfg' in the root folder of the internal flash of the ESP32. After the next reboot, the driver will read this configuration into memory and does not add more devices to this list.
 
 2. Create the mi32cfg file manually

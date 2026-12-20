@@ -45,7 +45,7 @@ If you have problems to program the 4CH Pro, you might find below tips useful:
 3. Use an active USB HUB if your computer delivers not enough ampere
    - External power source will stabilize the 4CH-pro and you can increase upload speed back to 115200.
    - Using a Laptop instead of a Desktop Tower might also do the trick as Laptops have a battery to deliver more ampere.
-4. you can not flash it with tasmota-minimal.bin, you need to flash it with tasmota.bin ! Using esptool following commands might be usefull (you need to change com port) 
+4. you can not flash it with tasmota-minimal.bin, you need to flash it with tasmota.bin ! Using esptool following commands might be useful (you need to change com port) 
 to clear: esptool.exe -cp COM6 -cb 115200 -ce -v
 to program: esptool.exe -cp COM6 -bm dout -cf tasmota.bin -v
 

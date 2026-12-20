@@ -51,7 +51,7 @@ Relay1: ON/OFF, Relay2: UP/DOWN
 Relay1: ON/OFF, Relay2: UP/DOWN (optional not used)
 
 - PWM: Stepper signal
-- `PWMfrequency 200`   ( This is mandatory for most relay to get correct PWM duty cylces)
+- `PWMfrequency 200`   ( This is mandatory for most relay to get correct PWM duty cycles)
 - `SetOption15 0` (required to store value and make it reboot save)
  
  **Shutter mode 6** - Servo Motors 360° (PWM speed based servo)
@@ -59,7 +59,7 @@ Relay1: ON/OFF, Relay2: UP/DOWN (optional not used)
  Relay1: ON/OFF, Relay2: UP/DOWN (optional not used)
  
  - PWM: Stepper signal
-- `PWMfrequency 200`   ( This is mandatory for most relay to get correct PWM duty cylces)
+- `PWMfrequency 200`   ( This is mandatory for most relay to get correct PWM duty cycles)
 - `SetOption15 0` (required to store value and make it reboot save)
  
 [Wiring diagrams](#motor-wiring-diagrams) for Normal, Stepper motor, and Short Circuit-Safe configurations are available at the end of this page. Even if the shutter does not have two motors, three wires have to be connected.
@@ -103,7 +103,7 @@ When `SetOption80 1` is invoked you have to define `Shutterrelay1 <value>` to ge
 If possible to avoid any injury on unexpected movement all RELAYS should start in OFF mode when the device reboots: `PowerOnState 0`
 ![](https://user-images.githubusercontent.com/34340210/65997878-3517e180-e468-11e9-950e-bfe299771233.png)
 
-A maximum of four shutters per device are supported on ESP8266. The newer ESP32 can support up to 16 Shutters with 32 Relays. Nevertheless it might be required to add a GPIO expension board to get enough connectors.
+A maximum of four shutters per device are supported on ESP8266. The newer ESP32 can support up to 16 Shutters with 32 Relays. Nevertheless it might be required to add a GPIO expansion board to get enough connectors.
 
 ![](https://user-images.githubusercontent.com/34340210/65997879-3517e180-e468-11e9-9c44-9ad4a4a970cc.png) 
 
@@ -118,7 +118,7 @@ When using a switch for manual operation `Switch<x>` pairs should usually be set
 Any shutter positioning can be locked `ShutterLock<x> 1`. Once executed an ongoing movement is finished while further positioning commands like `ShutterOpen<x>`, `ShutterClose<x>`, `ShutterStop<x>`,  `ShutterPosition<x>`, ... as well as web UI buttons, web UI sliders, and shutter buttons are disabled. This can be used to lock an outdoor blind in case of high wind or rain. You may also disable shutter positioning games by your children. Shutter positioning can be unlocked using `ShutterLock<x> 0`. Please be aware that the shutter can still be moved by direct relay control (i.e., `Power<x>`), or physical switches and buttons. Use the `ShutterButton<x>` command prior to `ShutterLock` to be able to lock buttons.
     
 ## AutoSetup (Only Shelly plus 2PM, ESP32 based)
-The shelly plus has enough memory and a power measuring unit to setup the shutter in a convenient way. First you must callibrate your mechanical endstops of the shutter. Please do as descibed in the documentation of your shutter motors to ensure the shutter will stop at the endpoint correctly.
+The shelly plus has enough memory and a power measuring unit to setup the shutter in a convenient way. First you must calibrate your mechanical endstops of the shutter. Please do as described in the documentation of your shutter motors to ensure the shutter will stop at the endpoint correctly.
 
 Then close the shutter until endstop is reached (repeat: `backlog shuttersetopen;shutterclose` until closed)
 - `interlock 1,2`
@@ -126,7 +126,7 @@ Then close the shutter until endstop is reached (repeat: `backlog shuttersetopen
 - `shutterrelay1 1`
 - `shuttersetup` (shutter will start moving....)
 
-After setup is started the shutter will move to the upper endpoint and close again. If the shutter stops somewhere in the middle, try again. After setup you can use your shutter. Initial callibration for `ShutterSetHalfway` is 70. If you want to have it more accurate: `backlog shutterclose;ShutterSetHalfway 50` and follow instructions below.
+After setup is started the shutter will move to the upper endpoint and close again. If the shutter stops somewhere in the middle, try again. After setup you can use your shutter. Initial calibration for `ShutterSetHalfway` is 70. If you want to have it more accurate: `backlog shutterclose;ShutterSetHalfway 50` and follow instructions below.
 
 ## Calibration
 [Shutter calibration video tutorial](https://www.youtube.com/watch?v=Z-grrvnu2bU)  
@@ -203,7 +203,7 @@ If you desire that the %-opening closely match what `ShutterPosition<x>` and web
 Notice that there is no calibration for the 10% position. On many shutters, there is no movement during the initial phase (i.e., nearly 10% of total time). Therefore the opening could be `0`. This measurement would cause an execution DIV 0 exception. Therefore the first calibration point is 30%. In most cases this is not a large opening so the calibration will be near enough. Yes, until ~10%, the position will be a bit "off" but not enough for concern. 
 
 ## Motor Stop time
-When shutters change direction immediatly it can happen that there is a short circuit or at least high moments on the motors. Therfore the default time between a STOP and the next START of the shutter is 0.5s = 500ms. This allows in most cases the shutter to fully stop and then start from a static position. With Version 12.3 you can change the duration through `shuttermotorstop 500` or any other value in ms. The value is for all defined shutters the same.
+When shutters change direction immediately it can happen that there is a short circuit or at least high moments on the motors. Therefore the default time between a STOP and the next START of the shutter is 0.5s = 500ms. This allows in most cases the shutter to fully stop and then start from a static position. With Version 12.3 you can change the duration through `shuttermotorstop 500` or any other value in ms. The value is for all defined shutters the same.
 
 WARNING: If you control the relay DIRECT through buttons or switches and do not use shutterbuttons or a rule to decouple it, then the MOTOSTOPTIME cannot kick in. The Relay is ON before the shutterdriver can intercept.
 
@@ -241,7 +241,7 @@ More advanced control of the button press actions is given by the following `Shu
 Parameters are optional. When missing, all subsequent parameters are set to `disable`.
 
 ESP32 only:
-`<p0..h>` can be optional extended with a dedicated position of the tilt if a venetian blind is configured and supported. The position of the tilt can be added after the normal position with a `/` as seperator. This is optional. Example: `shutterbutton1 1 100/-90 50/0 75/-90 100 - - 1 1`. Tilt and position also support increment or decrement position from current state with `--`oder `++`.
+`<p0..h>` can be optional extended with a dedicated position of the tilt if a venetian blind is configured and supported. The position of the tilt can be added after the normal position with a `/` as separator. This is optional. Example: `shutterbutton1 1 100/-90 50/0 75/-90 100 - - 1 1`. Tilt and position also support increment or decrement position from current state with `--`oder `++`.
    
 By a button single press the shutter is set to position `<p1>`.  Double press will drive the shutter to position `<p2>` and  triple press to position `<p3>`. Holding the button for more than the `SetOption32` time sets the shutter position to `<ph>` max if button is hold until position. If the hold button is released during the shutter moves the shutter will stop. Any button action `<p1>` to `<ph>` can be disabled by setting the parameter to `-`. Independent from configuration `<p1>` to `<ph>` any press of the button while the shutter is moving will immediately stop the shutter.
 
@@ -288,7 +288,7 @@ If there is a dedicated relay for STOP and the other relays are only for OPEN an
 Stepper motors can also be used to operate shutters and blinds. Additionally you can operate sliding doors with this configuration. Currently ESP32 12.0.2  does not support shutter with stepper motors. ESP8266 and ESP32 12.0.3+ supports up to 4 shutters. 
 
 ### Servo Motors
-Servos are small devices with typical 180° or 360" rotation movement. The position will be drived by the PWM duty cycle time. This will all automatically calculated
+Servos are small devices with typical 180° or 360" rotation movement. The position will be driven by the PWM duty cycle time. This will all automatically calculated
 
 If you miss low angles (i.e 2°) you should be able to get this by changing the minimum `ShutterPWMRange`. If this does not help you can customize `PwmFrequency`. Normally for PWM servos, there is no calibration required, but you have the option to do a calibration. Check the documentation for shuttercallibration. Maybe `ShutterSetHalfway` is already enough. Otherwise you can do a fine granular calibration.
 
@@ -385,7 +385,7 @@ D5|14|Relay2|DIR
 [More info](https://github.com/arendst/Tasmota/discussions/10387)
 
 ### Smooth RAMP-UP and RAMP-DOWN Support
-Servos and Steppers also have a velocity control. With `ShutterMotorDelay<x> 1.5` you can define a 1.5second soft start/stop before the device reaches it final moving speed. Usefull for moving heavy items like doors.
+Servos and Steppers also have a velocity control. With `ShutterMotorDelay<x> 1.5` you can define a 1.5second soft start/stop before the device reaches its final moving speed. Useful for moving heavy items like doors.
 
 ### using normal Motors
 

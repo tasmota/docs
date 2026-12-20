@@ -56,7 +56,7 @@ If you define multiple relays, they are controlled with [`Power<x>`](Commands.md
 <br clear="right"/>
 ![Robotdyn-Dimmermodul](_media/peripherals/Robotdyn-Dimmermodul-1Kanal.jpg){width="180" align=right}
 
-**Leading edge dimmer**: You can also configure a leading edge dimmer on 230V with the 1 channel configuration. In this case you need a TRIAC and a zero-cross detection that give a pulse with every crossing of the 0V of the sinus curve. The dimmer is power callibrated. 10% --> 10% light or power consumption on a device like a heater. The Dimmer is e.g. suitable to dynamically pump remaining solar power into a heat sink.
+**Leading edge dimmer**: You can also configure a leading edge dimmer on 230V with the 1 channel configuration. In this case you need a TRIAC and a zero-cross detection that give a pulse with every crossing of the 0V of the sinus curve. The dimmer is power calibrated. 10% --> 10% light or power consumption on a device like a heater. The Dimmer is e.g. suitable to dynamically pump remaining solar power into a heat sink.
 <br clear="right"/>
 
 ??? summary "Robotdyn AC dimmer configuration"  
