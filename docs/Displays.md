@@ -446,6 +446,7 @@ There are also many variants of each display available and not all variants may 
  ---|---
 USE_DISPLAY | Enable display support. Also requires at least one of the following compilation directives 
 USE_DISPLAY_LCD | Enable LCD display. Also requires `USE_I2C`
+USE_DISPLAY_LCD_CHARS | Enable DisplayChar custom characters for HD44780 LCD. Also requires `USE_DISPLAY` and `USE_DISPLAY_LCD` (+0.3k code)
 USE_DISPLAY_SSD1306 | Enable OLED SSD1306 display. Also requires `USE_I2C` / Now with Universal Display Driver
 USE_DISPLAY_MATRIX | Enable MATRIX display
 USE_DISPLAY_ILI9341 | Enable TFT ILI9341 display. Also requires `USE_SPI`<br>if seconds SPI bus on ESP32 shall be used SSPI must be defined instead of SPI<br>ILI9342 also supported, select with cmd displayilimode 3, default is: displayilimode 1 (ILI9341)
