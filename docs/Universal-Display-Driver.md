@@ -549,7 +549,9 @@ invert display opcodes
 2. inversion on  
 
 `:D`  
-dimmer opcode _(optional)_, sent followed by the brightness byte (0..255) on SPI, QSPI and I2C displays
+dimmer/contrast opcode in hex *(optional)*, sent followed by the brightness byte (`0..255`) scaled from `DisplayDimmer 1..100` on SPI, QSPI and I2C displays (typically used on OLEDs without a hardware backlight pin).  
+Example for SSD1306 / SH1106 (contrast register `0x81`): `:D,81`
+
 
 `:B`  
 LVGL _(optional)_
