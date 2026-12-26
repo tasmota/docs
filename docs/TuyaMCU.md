@@ -631,7 +631,7 @@ Functional protocols are used for delivering and reporting data of functions. Th
 |0x00|TuyaSend6|raw data|unknown|
 |0x01|TuyaSend1|boolean data `0/1`|1 byte|
 |0x02|TuyaSend2|value data. If a value contains less than 4 bytes, 0 is supplemented before|4 bytes|
-|0x00|TuyaSend3|string data|unknown|
+|0x03|TuyaSend3|string data|unknown|
 |0x04|TuyaSend4|enum data `0/1/2/3/4/5`|1 byte|
 |0x05|###|fault data, report only|8 bytes|
 
