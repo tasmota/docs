@@ -515,7 +515,7 @@ In the `TuyaReceived` we are interested in `DpIdData`. For example: `00000995` i
 
 * Make sure the bulb if off.	
 * Find out the voltage standard of your country (generally 220, 240, 120v) from this [table](https://www.worldstandards.eu/electricity/plug-voltage-by-country/).	
-* Multiply that number by 10 (2400) and Convert that number (2400) to Hex using any [hex converter](https://www.binaryhexconverter.com/decimal-to-hex-converter) (2400 = 0x960)	
+* Multiply that number by 10 (2400) and Convert that number (2400) to Hex using any [hex converter](https://www.binaryhexconverter.com/decimal-to-hex-converter) (2400 = 0x960). [This converter](https://aarrange.com/decimal-to-hex) also shows the steps from 2400 to 960	
 * Now look for the number nearest to `960` in the logs. In our case it is `00000995`. So we expect that's the voltage which is `"DpId":104` in our example.
 * Set voltage functionId `33` by entering `TuyaMCU 33,104`.	
 * Now set dimmer to 100% using the `dimmer 100` command, or power on using `power1 on` (depending on the device) and observe the logs.	
@@ -631,7 +631,7 @@ Functional protocols are used for delivering and reporting data of functions. Th
 |0x00|TuyaSend6|raw data|unknown|
 |0x01|TuyaSend1|boolean data `0/1`|1 byte|
 |0x02|TuyaSend2|value data. If a value contains less than 4 bytes, 0 is supplemented before|4 bytes|
-|0x00|TuyaSend3|string data|unknown|
+|0x03|TuyaSend3|string data|unknown|
 |0x04|TuyaSend4|enum data `0/1/2/3/4/5`|1 byte|
 |0x05|###|fault data, report only|8 bytes|
 
