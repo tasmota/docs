@@ -426,7 +426,7 @@ MI32Option1|`0` = shows full sensor data at Teleperiod<br>`1` = shows no sensor 
 MI32Option2|`0` = sensor data only at Teleperiod (_default_)<br>`1` = direct bridging of BLE data to MQTT messages
 MI32Option3|`0` = do not add new sensors, which is set after a valid **mi32cfg** file is parsed after boot (_default_)<br>`1` = turn on auto-adding of new sensors again
 MI32Option4|`0` = use passive scanning (default)<br>`1` = use active scanning, needed for a few sensors (can have negative side effects!)
-MI32Option5|`0` = do not report generic BLE devices (default)<br>`1` = report every BLE device with a public adress or every device with a resolvable private address with the IRK provided as the key.
+MI32Option5|`0` = do not report generic BLE devices (default)<br>`1` = report every BLE device with a public address or every device with a resolvable private address with the IRK provided as the key.
 !!! tip
 
     If you really want to read battery for LYWSD02, Flora and CGD1, consider doing it in Berry.

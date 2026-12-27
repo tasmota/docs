@@ -86,9 +86,9 @@ Buttons, relays, buttons and relays                         B1 B2 B3 B4 B5 B6 B7
 
 #### Interrupt Pins
 
-In Mode 2 you can choose to connect the interrupt pins from the MCP230xx to native GPIOs on the ESP. You will then need to configure the used GPIOs as "MCP23xxx Int" in the Web UI. This way, upon a change in an input, the corresponding interrupt pin will gererate a flag that will be scanned at every program cycle, making the detection as fast as possible. If not using the interrupt pins the detection will be triggered every 50ms.
+In Mode 2 you can choose to connect the interrupt pins from the MCP230xx to native GPIOs on the ESP. You will then need to configure the used GPIOs as "MCP23xxx Int" in the Web UI. This way, upon a change in an input, the corresponding interrupt pin will generate a flag that will be scanned at every program cycle, making the detection as fast as possible. If not using the interrupt pins the detection will be triggered every 50ms.
 
-The MCP23017 has two interrupt pins, one for each I/O bank. By default they are configured as mirrored: both interrupt pins will activate whenever an input changes state in either bank A or bank B. Starting from Tasmota v14.4.1, different behaviour for the interrupt pins can be achieved by changing the configuration of the IOCON configuration registes. For this, the optional key pair "IOCON" must be added to the MCP23017 template. See the example below:
+The MCP23017 has two interrupt pins, one for each I/O bank. By default they are configured as mirrored: both interrupt pins will activate whenever an input changes state in either bank A or bank B. Starting from Tasmota v14.4.1, different behaviour for the interrupt pins can be achieved by changing the configuration of the IOCON configuration registers. For this, the optional key pair "IOCON" must be added to the MCP23017 template. See the example below:
 
 ```
  * Buttons and relays with open-drain INT    B1 B2 B3 B4 B5 B6 B7 B8 R1  R2  R3  R4  R5  R6  R7  R8

@@ -6,7 +6,7 @@ A typical device usually has at least one button (exception being bulbs and some
     Other than relays/lights, Tasmota does not publish the state of components (switches, buttons, sensors, etc.) in real-time. State of components is transmitted automatically each [TelePeriod](Commands.md#teleperiod) via the `SENSORS` message.
 
 # Choose GPIO configuration
-All board are not born equal so does your own diy realisations, you might have choosen to put your own pull-up resistors , or had an inverted logic on your button input.
+All board are not born equal so does your own diy realisations, you might have chosen to put your own pull-up resistors , or had an inverted logic on your button input.
 
 The first thing is to correctly select the Button or Switch variant accordingly in the "Configure module" or "Configure template" menu.
 the variants supported by ESP8266 are following :
@@ -18,7 +18,7 @@ the variants supported by ESP8266 are following :
 - Switch : Switch with internal pull-up resistor
 - Switch_n : Switch without pull-up resistor
 
-the ESP32 supports all forementionned variants plus : 
+the ESP32 supports all aforementioned variants plus : 
 
 - Button_d : Button with internal pull-down resistor
 - Button_id : Button inverted, active high with internal pull-down resistor

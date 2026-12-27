@@ -105,7 +105,7 @@ Power1#Boot<a id="PowerBoot"></a>|`Relay1` state before Wi-Fi and MQTT are conne
 Power1#State<a id="PowerState"></a>|when a power output is changed<br>use `Power1#state=0` and `Power1#state=1` for comparison, not =off or =on<br>Power2 for Relay2, etc.
 Rotary1#Pos1<a id="Rotary"></a>|when rotary encoder change. See [Use a rotary encoder](#use-a-rotary-encoder).
 Rules#Timer=&lt;x\>|when countdown `RuleTimer<x>` expires (x = `1..8`).
-Switch1#Boot<a id="SwitchBoot"></a>|occurs after Tasmota starts before it is initializated.
+Switch1#Boot<a id="SwitchBoot"></a>|occurs after Tasmota starts before it is initialized.
 Switch1#State<a id="SwitchState"></a>|when a switch changes to state. Will not trigger if SwitchTopic is set.<br>use `Switch1#state=0` and `Switch1#state=1` for comparison, not =off or =on<br>`0` = OFF<BR>`1` = ON<BR>`2` = TOGGLE<BR>`3` = HOLD (`SwitchTopic 0` must be set for this to trigger)<BR>`4` = INC_DEC (increment or decrement dimmer)<BR>`5` = INV (change from increment to decrement dimmer and vice versa)<BR>`6` = CLEAR (button released for the time set with `SetOption32`)
 System#Boot<a id="SystemBoot"></a>|occurs once after Tasmota is fully initialized (after the INFO1, INFO2 and INFO3 console messages). `System#Boot` triggers after Wi-Fi and MQTT (if enabled) are connected. If you need a trigger prior to every service being initialized, use `Power1#Boot`
 System#Init<a id="SystemInit"></a>|occurs once after restart before Wi-Fi and MQTT are initialized
@@ -1010,7 +1010,7 @@ Turn on light at dusk until your nighttime and again in the morning before dawn.
 *(Web UI timer method)*
 
 What if the sun sets after your nighttime, as in during the summer? Then the timer will turn off the light at "night", but then the Sunset timer will turn it on again, so it stays on all night. 
-This version uses the timers to set the actual time, using the %timerN% variables made availible in Tasmota V11. As a result, while the rule still needs to be applied by a skilled user, a less savvy family member can next choose or modify the desired times.
+This version uses the timers to set the actual time, using the %timerN% variables made available in Tasmota V11. As a result, while the rule still needs to be applied by a skilled user, a less savvy family member can next choose or modify the desired times.
 
 #### Rule
 ```haskell
@@ -2139,7 +2139,7 @@ Rule1
 Enable it with `Rule1 1`
 
 
-A similar concept can also work for IR- Repeater. Connect IR receiver module and IR trnasmitter to Tasmotized device and the following rule retransmits any data over IR
+A similar concept can also work for IR- Repeater. Connect IR receiver module and IR transmitter to Tasmotized device and the following rule retransmits any data over IR
 ```haskell
 Rule1
   on IrReceived#Data do IRsend {"Protocol":"NEC","Bits":32,"Data":%value%} endon

@@ -174,9 +174,9 @@ Set the state of a button or slider with:
 * `b#sX` where # = is slider or button number `0..15`
 * `X` = `0` or `1` for buttons, `0..100` for sliders
 
-Disbale button or slider with:  
+Disable button or slider with:  
 
-* `bd#` disbale where # = is slider or button number `0..15`  
+* `bd#` disable where # = is slider or button number `0..15`  
 * `be#` enable  where # = is slider or button number `0..15`  
 
 ### Display JSON variables

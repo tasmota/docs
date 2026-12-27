@@ -49,6 +49,6 @@ Note: the Safeboot firmware is a reduced version of Tasmota containing only what
   
 !!! tip
 
-    If even Safeboot is not enough for your self compiled large firmware (e.g. with webcam, LVGL, Tensorflow, Bluetooth, ...) it is possible to override the partition scheme in your build environemnt in `platformio_tasmota_cenv.ini` with:  
+    If even Safeboot is not enough for your self compiled large firmware (e.g. with webcam, LVGL, Tensorflow, Bluetooth, ...) it is possible to override the partition scheme in your build environment in `platformio_tasmota_cenv.ini` with:  
     `board_build.partitions      = partitions/esp32_partition_app3904k_fs3392k.csv # this is already part of Tasmota`.
 
