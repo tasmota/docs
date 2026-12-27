@@ -116,7 +116,7 @@ For this combination use a template, got to Console and enter the command below:
 Template {"NAME":"NeoPool","GPIO":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,0,0,6976,0,0,0,0,0,7008,1,0,0,0,0,0,0],"FLAG":0,"BASE":1}
 ```
 
-This also allows the later use of the additonal GPIOs 19, 21 - 23 and 33 for other purposes (sensors or similar).
+This also allows the later use of the additional GPIOs 19, 21 - 23 and 33 for other purposes (sensors or similar).
 
 After a restart active the template using command `Module 0`.
 
@@ -310,7 +310,7 @@ Connection.MBGWTarget|(Int) Err 11: Gateway Target device failed to respond
 Connection.MBRegErr|(Int) Err 12: Wrong number of registers
 Connection.MBRegData|(Int) Err 13: Register data not specified
 Connection.MBTooManyReg|(Int) Err 14: To many registers
-Connection.MBUnknownErr|(Int) Unknown errors occured
+Connection.MBUnknownErr|(Int) Unknown errors occurred
 
 The JSON values `pH`, `Redox`, `Hydrolysis`, `Chlorine`, `Conductivity` and `Ionization` are only available if the corresponding module is installed in the device (the corresponding "Modules" subkey must be `1`).
 
@@ -396,7 +396,7 @@ NPSave<a id="npsave"></a>|Write data permanently into EEPROM.<BR>During the EEPR
 See also|[`SetOption157`](Commands.md#setoption157) - Hide/Show sensitive data
 
 !!! note
-    The setttings changed by commands [NPPHRes](#npphres), [NPCLRes](#npclres), [NPIONRes](#npionres), [NPSetOption0](#npsetoption0)
+    The settings changed by commands [NPPHRes](#npphres), [NPCLRes](#npclres), [NPIONRes](#npionres), [NPSetOption0](#npsetoption0)
     and [NPSetOption1](#npsetoption1) are permanently stored only if firmware was compiled with USE_UFILESYS
     (#define `USE_UFILESYS`, default enabled on ESP32 and disabled on ESP82xx).
     Without USE_UFILESYS (default on ESP82xx), you can alternatively use a rule to set your defaults during system start, e. g.:

@@ -98,7 +98,7 @@ most useful definition for larger scripts would be
 
 with 1M flash only default compressed mode should be used (or an SDCARD)  
 a special mode can be enabled for 8192 chars by defining #define USE_EEPROM, #define EEP_SCRIPT_SIZE 8192  
-however this has some side effects. the script may be deleted on firware OTA or serial update and may have to be reinstalled  after update.  
+however this has some side effects. the script may be deleted on firmware OTA or serial update and may have to be reinstalled  after update.  
 
 with 4M Flash best mode would be     
 `#define USE_UFILESYS`     
@@ -177,8 +177,8 @@ a valid script must start with >D in the first line
   `ssize` = optional max string size (default=19, max=255)  
   define and init variables here, must be the first section, no other code allowed  
   `p:vname`  
-  specifies permanent variables. The number of permanent variables is limited by Tasmota rules space (50 bytes) - numeric variables are 4 bytes; string variables are one byte longer than the length of string.  p vars are stored sequentially in the order of defintion.
-therefore when specifing permanent variables, add newly defined ones always at the end of already defined p vars. otherwise variables are mixed up and string variables may even be destroyed.  
+  specifies permanent variables. The number of permanent variables is limited by Tasmota rules space (50 bytes) - numeric variables are 4 bytes; string variables are one byte longer than the length of string.  p vars are stored sequentially in the order of definition.
+therefore when specifying permanent variables, add newly defined ones always at the end of already defined p vars. otherwise variables are mixed up and string variables may even be destroyed.  
   `t:vname`   
   specifies countdown timers, if >0 they are decremented in seconds until zero is reached. see example below  
   `i:vname`   
@@ -705,7 +705,7 @@ pin level that causes wake up
 
 `#define USE_SCRIPT_I2C`
 `ia(AA)`, `ia2(AA)` test and set I2C device with address AA (on BUS 1 or 2), returns 1 if device is present  
-`iw(aa val)` , `iw1(aa val)`, `iw2(aa val)`, `iw3(aa val) `write val to register aa (1..3 bytes), if in aa bit 15 is set no destination register is transfered (needed for some devices), if bit 14 is set byte order is reversed  
+`iw(aa val)` , `iw1(aa val)`, `iw2(aa val)`, `iw3(aa val) `write val to register aa (1..3 bytes), if in aa bit 15 is set no destination register is transferred (needed for some devices), if bit 14 is set byte order is reversed  
 `ir(aa)`, `ir1(aa)`, `ir2(aa)`, `ir3(aa)` read 1..3 bytes from register aa  
  
 ### Onewire support 
@@ -723,7 +723,7 @@ support for onewire either directly or via serial port with onewire bus driver D
     SEL 7 = select cmd addr index PAR 
     SEL 8 = select and set bits index PAR  
     SEL 9 = select and read word index PAR bit 7 = 0 start, bit 7 = 1 read result  
-    SEL 10-18 = get byte (1-8) of adress from index PAR  
+    SEL 10-18 = get byte (1-8) of address from index PAR  
     SEL 99 = delete bus driver  
     
 ### Serial IO support 

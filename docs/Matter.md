@@ -171,7 +171,7 @@ See [RGB and White Split](https://tasmota.github.io/docs/Lights/#rgb-and-white-s
 
 See [Independent PWM Channels](https://tasmota.github.io/docs/Lights/#independent-pwm-channels) enabled with `SetOption68 1`
 
-All channels are defined as independant Light Dimmers:
+All channels are defined as independent Light Dimmers:
 ![image](https://github.com/user-attachments/assets/e077fb97-a501-4932-8e5c-6bc7f1f4e057)
 
 Note: the first Dimmer has no parameter and is mapped to the default (first) channel. Other channels need an additional `light` parameter to map to the appropriate channel (numbering starts with `1` which is also the default).
@@ -198,7 +198,7 @@ Zig Pressure|Atmospheric Pressure sensor, reported via `Pressure` attribute
 Zig Humidity|Atmospheric Humidity sensor, reported via `Humidity` attribute
 Zig Occupancy|Occupancy sensor, reported via `Occupancy` attribute
 
-Limitations: currently only the first endpoint light can be controlled. Plugs with multple relays are not yet supported (only the first one is accessible).
+Limitations: currently only the first endpoint light can be controlled. Plugs with multiple relays are not yet supported (only the first one is accessible).
 
 
 ## Advanced Configuration
@@ -226,7 +226,7 @@ Matter support is still in testing, there are some limitations:
 - Tasmota cannot be Matter certified, it uses development vendor id's, which typically raise user warnings when commissioning the device
 - Matter is also in an early phase with hub development and not all hubs support all Matter device types yet
 
-What's not suported:
+What's not supported:
 
 - **Thread** as it requires a separate MCU. The number of Thread devices is still very limited.
 - **ESP8266** directly because of limited memory resources and lack of Berry support but you can add them to Matter via the Remote option

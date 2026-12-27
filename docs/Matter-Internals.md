@@ -407,7 +407,7 @@ Once all updates are sent, the subscription are scanned again to see if any hear
 - subscription has reached `expiration` timestamp
 If so:
 - `im.send_subscribe_update(sub)` is called
-- the subcription list of updates is cleared via `sub.clear_before_arm()` XXX TODO
+- the subscription list of updates is cleared via `sub.clear_before_arm()` XXX TODO
 
 ## Extending Matter
 
@@ -427,7 +427,7 @@ TYPE|Internal name of the plugin class as referenced in configuration JSON.<BR>T
 BRIDGE|Set to `true` if this endpoint is a bridged, i.e. used to drive a remote ESP8266 or OpenBK device. If such, some additional methods need to be defined, like `parse_status`, `web_values` and `web_values_prefix`
 VRITUAL|Set to `true` if the device is purely virtual and driven by Berry code or updated with `MtrUpdate` command
 DISPLAY_NAME|The user-readable name of the plugin class, to be displayed in WebUI
-ARG|The main argument key name in configuraiton JSON
+ARG|The main argument key name in configuration JSON
 ARG_TYPE|A Berry function used to enforce the type of the argument, like `/ x -> int(x)`
 ARG_HINT|A hint message displayed in the WebUI about what to put in the argument field
 UPDATE_CMD|Tasmota command used to update the internal shadow value, and potentially update the Matter controller if a subscription is active

@@ -852,7 +852,7 @@ In the absence of a separate "Power On" and "Power Off" IR command, you will pro
 
 ### Yamaha RX-V1900
 
-Selected codes for the Yamaha RX-V1900 AV Reciever with RAV385 Remote. Only codes relevant to remote operation included.
+Selected codes for the Yamaha RX-V1900 AV Receiver with RAV385 Remote. Only codes relevant to remote operation included.
 
 | button       | code                                                                               |
 | ------------ | ---------------------------------------------------------------------------------- |

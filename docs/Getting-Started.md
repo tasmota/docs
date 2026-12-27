@@ -243,7 +243,7 @@ Choose an installation method:
     ```
     or for ESP32:
     !!! note
-        _Factory_ binaries are used for inital flashing this time
+        _Factory_ binaries are used for initial flashing this time
         https://ota.tasmota.com/tasmota32/release/
     ```
     esptool.py write_flash 0x0 tasmota32.factory.bin

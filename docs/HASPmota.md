@@ -379,7 +379,7 @@ General flex attributes|Description
 `pad_row`|Sets the padding between the rows
 `pad_column`|Sets the padding between the columns
 
-Children object can also influence the flex layout with the folowing attributes:
+Children object can also influence the flex layout with the following attributes:
 
 Children flex attributes|Description
 :---|:---
@@ -754,7 +754,7 @@ Attribute name|LVGL equivalent|Details
 `text_color30`||Color of the inner text of each button
 
 
-For `btnmatrix`, events generated contain an addtional suffix to indicate which button was pressed or released.
+For `btnmatrix`, events generated contain an additional suffix to indicate which button was pressed or released.
 
 Example: `p9b11_0` means page `9`, object id `11`, button `0`
 
@@ -849,7 +849,7 @@ Attribute name|LVGL equivalent|Details
 `x_min`<br>`x_max`<br>`y_min` or `y2_min`<br>`y_max` or `y2_max`|`set_range`|Set the minimum and maximum values for `x` or `y` scales. Default are 0..100 for both axis.<br>`y2_min` and `y2_max` control the range for the second data series.
 `point_count`|`point_count`|Set the number of points to display in the chart. Default is `10`. Changing this value clears the content of the chart.
 `height10`<br>`width10`||Set the height and width for dots for each value. Set to `0` to remove dots and live only lines.
-`v_div_line_count`<br>`h_div_line_count`|`div_line_count`|Set the number of division lines vertically and horizontally. Detault for `v_div_line_count` is `5`, for `h_div_line_count` is `3`.<br>Change the division line color with `line_color`.
+`v_div_line_count`<br>`h_div_line_count`|`div_line_count`|Set the number of division lines vertically and horizontally. Default for `v_div_line_count` is `5`, for `h_div_line_count` is `3`.<br>Change the division line color with `line_color`.
 `type`|`chart_type`|Change the chart type.<br>`0`: Don't draw the series<br>`1` (`LINE`): Connect the points with lines<br>`2` (`BAR`): Draw columns.<br>`3` (`SCATTER`): Draw points and lines in 2D (x,y coordinates).
 `series1_color`<br>`series2_color`|`set_series_color`|Sets the color for each series
 `val`<br>`val2`||Add a value to the fist series with `val` and to second series with `val2`.

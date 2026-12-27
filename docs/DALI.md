@@ -42,7 +42,7 @@ Initial implementation has been performed using [DALI Click](https://www.mikroe.
 
 ### MikroE DALI 2 Click
 
-A redesigned version called [DALI 2 Click](https://www.mikroe.com/dali-2-click) also works fine whith GPIO settings `DALI TX_i` and `DALI RX_i`.
+A redesigned version called [DALI 2 Click](https://www.mikroe.com/dali-2-click) also works fine with GPIO settings `DALI TX_i` and `DALI RX_i`.
 
 ### Waveshare Pico DALI2
 
@@ -114,4 +114,4 @@ Using two or more devices in a group also works fine. Execute the following comm
 Daligroup1 12,13
 DaliTarget 101
 ```
-!!! note "The numbering for Tasmota short adresses is from 1 to 64 and group addresses from 101 to 116."
+!!! note "The numbering for Tasmota short addresses is from 1 to 64 and group addresses from 101 to 116."
