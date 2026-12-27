@@ -5,6 +5,7 @@ The Sonoff RF Bridge has two separate chips to handle the Wi-Fi (ESP8285) and RF
 Users reported limited success flashing Tasmota to `R2 V2.2`.  
 RF firmware [OB38S003](https://github.com/mightymos/RF-Bridge-OB38S003) is available as tested with simple protocol receiving, but is incomplete and requires flasher tool.
 
+As an alternative with similar sending and learning functionalities, see [here](https://github.com/arendst/Tasmota/discussions/25498) a simple hardware build, using cheap componnents and based only Tasmota-native firmware and scripting
 
 ## Flash Tasmota
 Please read the [Hardware Preparation](../Getting-Started.md#hardware-preparation) article for general flashing instructions.
