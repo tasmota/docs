@@ -495,6 +495,84 @@ mpu6886 = MPU6886()
 tasmota.add_driver(mpu6886)
 ```
 
+## Reading a CC1101 register over SPI
+
+The Texas Instruments CC1101 is a sub-GHz RF transceiver used in wireless sensors, remote controls and metering applications. This example reads its identification registers without configuring the radio or transmitting RF packets.
+
+### Wiring
+
+Example wiring for a classic ESP32:
+
+| CC1101 | ESP32 | Tasmota GPIO function |
+|---|---|---|
+| VCC | 3.3 V | — |
+| GND | GND | — |
+| SCK | GPIO18 | SPI CLK |
+| SO (MISO) | GPIO19 | SPI MISO |
+| SI (MOSI) | GPIO23 | SPI MOSI |
+| CSn | GPIO5 | Output Hi |
+
+GDO0 and GDO2 are not required for this example.
+
+!!! warning
+    Use a 3.3 V supply and 3.3 V logic levels.
+
+### Reading identification registers
+
+The CC1101 signals that it is ready by pulling SO (MISO) LOW after CSn is asserted. Set `ready_pin` to the configured MISO pin so the SPI module waits for this signal before sending the command.
+
+```berry
+import spi
+import gpio
+
+var radio = spi.device({
+    'cs': 5,
+    'hz': 1000000,
+    'mode': 0,
+    'ready_pin': gpio.pin(gpio.SPI_MISO),
+    'ready_level': 0,
+    'ready_timeout_us': 2000
+})
+
+try
+    var partnum = radio.transfer(bytes('F000'))[1]
+    var version = radio.transfer(bytes('F100'))[1]
+
+    print(format('PARTNUM: 0x%02X', partnum))
+    print(format('VERSION: 0x%02X', version))
+
+    if partnum != 0 || version == 0 || version == 0xFF
+        print('Unexpected response, check wiring and power supply')
+    end
+
+except .. as e, m
+    print(e, m)
+end
+
+radio.close()
+```
+
+### Understanding the SPI transaction
+
+The CC1101 requires both the read and burst bits to be set when reading status registers.
+
+| Register | Address | SPI header |
+|---|---|---|
+| PARTNUM | `0x30` | `0xF0` |
+| VERSION | `0x31` | `0xF1` |
+
+For example, `bytes('F100')` sends two bytes. The first byte (`0xF1`) requests the VERSION register. The second byte (`0x00`) provides the clock cycles needed to receive its value.
+
+The first returned byte contains the chip status. The second byte contains the requested register value, which is why the example reads element `[1]`.
+
+### Going further
+
+The [CC1101 packet-mode driver](https://github.com/arendst/Tasmota/blob/development/tasmota/berry/drivers/cc1101.be) supports RF packet transmission and reception.
+
+- [Berry SPI module](Berry.md#spi-module)
+- [CC1101 datasheet](https://www.ti.com/lit/ds/symlink/cc1101.pdf)
+- [Berry SPI examples](https://github.com/arendst/Tasmota/tree/development/tasmota/berry/examples/spi)
+
 ## LVGL Touchscreen with 3 Relays
 
 ```berry
