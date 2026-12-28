@@ -1,5 +1,8 @@
 # DSL Transpiler Architecture
 
+!!! warning "Deprecated"
+    The Berry Animation Framework is **deprecated**. Use [LED Animations (Anim-1D)](../Anim-1D.md) for new animations.
+
 This document provides a detailed overview of the Berry Animation DSL transpiler architecture, including the core processing flow and expression processing chain.
 
 ## Overview

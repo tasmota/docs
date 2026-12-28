@@ -1,5 +1,8 @@
 # User-Defined Functions
 
+!!! warning "Deprecated"
+    The Berry Animation Framework is **deprecated**. Use [LED Animations (Anim-1D)](../Anim-1D.md) for new animations.
+
 Create custom animation functions in Berry and use them seamlessly in the Animation DSL.
 
 ## Quick Start

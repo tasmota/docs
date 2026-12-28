@@ -1411,6 +1411,8 @@ There is native support for addressable LEDs via NeoPixelBus, with support for a
 
 Details are in [Berry LEDs](Berry_Addressable-LED.md)
 
+For animations on LED strips, see [LED Animations (Anim-1D)](Anim-1D.md).
+
 ### `spi` module
 
 The `spi` module provides access to hardware SPI on ESP32 builds with Berry and `USE_SPI` enabled. It supports full-duplex transfers, automatic chip select (CS) handling and an optional device-ready signal.

@@ -3,6 +3,9 @@
 !!! note "Requires `#define USE_WS2812`, included in Tasmota32"
 
 Support for addressable leds strips and animation.
+
+!!! tip
+    For animations, see [LED Animations (Anim-1D)](Anim-1D.md) and its [gallery](Anim-1D.md#gallery).
 Internally relies on optimized TasmotaLED library, currently supporting WS2812 and SK6812, 3 and 4 channels, over RMT and SPI.
 
 ##  How to use
@@ -140,7 +143,7 @@ A few more examples can be found [here](https://github.com/Staars/ulanzi-tc001-t
 
 ## WLED Palettes Reference
 
-This page displays all 59 WLED gradient palettes available in the Berry Animation Framework.
+This page displays all 59 WLED gradient palettes available in the [Berry Animation Framework](Berry-Animation.md) (deprecated).
 
 <style>
 h3#palette-gallery + * td:nth-child(2) {

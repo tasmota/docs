@@ -1,5 +1,8 @@
 # Oscillation Patterns
 
+!!! warning "Deprecated"
+    The Berry Animation Framework is **deprecated**. Use [LED Animations (Anim-1D)](../Anim-1D.md) for new animations.
+
 Quick reference for oscillation patterns used with value providers in the Berry Animation Framework.
 
 ## Available Oscillation Patterns

@@ -186,6 +186,7 @@ nav:
     - Tasmota32 Features: ESP32.md
     - Berry: Berry.md
     - Berry Cryptography: Berry-crypto.md
+    - Led Animation 1D: Anim-1D.md
     - Bluetooth Low Energy: Bluetooth_ESP32.md
     - LVGL: LVGL.md
     - HASPmota: HASPmota.md

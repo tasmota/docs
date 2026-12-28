@@ -1,5 +1,8 @@
 # Troubleshooting Guide
 
+!!! warning "Deprecated"
+    The Berry Animation Framework is **deprecated**. Use [LED Animations (Anim-1D)](../Anim-1D.md) for new animations.
+
 Common issues and solutions for the Tasmota Berry Animation Framework.
 
 **Note**: This guide focuses on DSL usage, which is the recommended way to create animations. For programmatic API issues, see the [Animation Development Guide](Animation_Development.md).

@@ -1,5 +1,8 @@
 # Quick Start Guide
 
+!!! warning "Deprecated"
+    The Berry Animation Framework is **deprecated**. Use [LED Animations (Anim-1D)](../Anim-1D.md) for new animations.
+
 Get up and running with the Berry Animation Framework in 5 minutes using the DSL!
 
 ## Prerequisites

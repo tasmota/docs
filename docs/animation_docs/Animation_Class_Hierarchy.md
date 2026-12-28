@@ -1,5 +1,8 @@
 # Berry Animation Framework - Class Hierarchy and Parameters Reference
 
+!!! warning "Deprecated"
+    The Berry Animation Framework is **deprecated**. Use [LED Animations (Anim-1D)](../Anim-1D.md) for new animations.
+
 This document provides a comprehensive reference for all classes in the Berry Animation Framework that extend `parameterized_object`, including their parameters and factory functions.
 
 ## Table of Contents

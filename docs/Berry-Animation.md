@@ -1,6 +1,9 @@
-# Berry Animation Framework
+# Berry Animation Framework (deprecated)
 
-!!! note "Requires `#define USE_BERRY_ANIMATION`, included in Tasmota32"
+!!! warning "Deprecated"
+    This framework is **deprecated** and is kept for existing installations. For new animations, use [LED Animations (Anim-1D)](Anim-1D.md), which is smaller, faster and has a [gallery of effects](Anim-1D.md#gallery). Programs written for this framework do not run in Anim-1D.
+
+!!! note "Requires `#define USE_BERRY_ANIMATION`"
 
 A lightweight animation framework for controlling addressable LED strips (WS2812, SK6812, etc.) on Tasmota-based ESP32 devices.
 

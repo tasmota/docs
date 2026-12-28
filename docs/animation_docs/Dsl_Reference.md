@@ -1,5 +1,8 @@
 # DSL Reference - Animation DSL Language Specification
 
+!!! warning "Deprecated"
+    The Berry Animation Framework is **deprecated**. Use [LED Animations (Anim-1D)](../Anim-1D.md) for new animations.
+
 This document provides a comprehensive reference for the Animation DSL syntax, keywords, and grammar. It focuses purely on the language specification without implementation details.
 
 For detailed information about the DSL transpiler's internal architecture and processing flow, see [Transpiler_Architecture.md](Transpiler_Architecture.md).

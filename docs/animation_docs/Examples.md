@@ -1,5 +1,8 @@
 # Examples
 
+!!! warning "Deprecated"
+    The Berry Animation Framework is **deprecated**. Use [LED Animations (Anim-1D)](../Anim-1D.md) for new animations.
+
 Essential examples showcasing the Tasmota Berry Animation Framework using DSL syntax.
 
 ## Basic Animations
