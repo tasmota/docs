@@ -1411,6 +1411,95 @@ There is native support for addressable LEDs via NeoPixelBus, with support for a
 
 Details are in [Berry LEDs](Berry_Addressable-LED.md)
 
+### `spi` module
+
+The `spi` module provides access to hardware SPI on ESP32 builds with Berry and `USE_SPI` enabled. It supports full-duplex transfers, automatic chip select (CS) handling and an optional device-ready signal.
+
+#### GPIO configuration
+
+Configure the following GPIOs in the Tasmota template.
+
+| GPIO function | Description |
+|---|---|
+| `SPI CLK` | Serial clock |
+| `SPI MOSI` | Master Out, Slave In |
+| `SPI MISO` | Master In, Slave Out |
+| `Output Hi` | Active-low chip select for each device |
+| `Input` | Optional separate device-ready signal |
+
+Both MOSI and MISO must be configured. Each device requires its own CS pin.
+The module initializes hardware SPI bus 1 on demand and reuses an existing bus.
+
+#### `spi.device()`
+
+Creates an SPI device and reserves its CS pin. Use `spi.device(cs [, hz, mode])` for basic settings or `spi.device(options)` for the full set of options.
+
+```berry
+import spi
+
+var dev = spi.device(5, 1000000, 0)
+dev.close()
+
+# Equivalent settings using an options map
+dev = spi.device({
+    'cs': 5,
+    'hz': 1000000,
+    'mode': 0,
+    'lsb_first': false
+})
+```
+
+| Option | Type | Default | Description |
+|---|---|---|---|
+| `cs` | int | Required | Physical GPIO number configured as Output Hi |
+| `bus` | int | `1` | Only hardware SPI bus 1 is supported |
+| `hz` | int | `1000000` | SPI clock frequency in Hz, 100000 to 40000000 |
+| `mode` | int | `0` | SPI mode, 0 to 3 |
+| `lsb_first` | bool | `false` | Transfer the least significant bit first |
+| `ready_pin` | int | `-1` | SPI MISO or a GPIO configured as Input. `-1` disables waiting |
+| `ready_level` | int | `0` | Expected ready signal level, 0 or 1 |
+| `ready_timeout_us` | int | `2000` | Ready signal timeout in microseconds, 1 to 10000 |
+
+#### `transfer(tx:bytes) -> bytes`
+
+Performs a single full-duplex SPI transaction.
+
+```berry
+var rx = dev.transfer(bytes('F100'))
+```
+
+The module applies the device settings, pulls CS LOW, waits for the optional ready signal, exchanges bytes and releases CS HIGH.
+
+The returned `bytes` object has the same length as the transmitted data. Append dummy bytes to the request to clock out additional response bytes. An empty buffer performs no I/O.
+
+If the ready signal times out, the module releases CS and ends the transaction before raising `timeout_error`.
+
+#### `close() -> nil`
+
+Releases the device's CS reservation and leaves the shared SPI bus running.
+
+```berry
+dev.close()
+```
+
+Calling `close()` multiple times is safe. Garbage collection and a Berry VM restart also release the CS reservation.
+
+#### Exceptions
+
+| Exception | Description |
+|---|---|
+| `type_error` | Invalid argument type |
+| `value_error` | Invalid SPI configuration parameter |
+| `configuration_error` | Missing GPIO configuration or conflicting pin assignment |
+| `timeout_error` | Device-ready signal timeout |
+| `io_error` | Device is closed or the SPI bus is unavailable |
+| `memory_error` | Unable to allocate the SPI device |
+
+!!! note
+    A successful SPI transfer does not guarantee that a peripheral is connected. Check its identification registers or validate its response.
+
+See [Reading a CC1101 register over SPI](Berry-Cookbook.md#reading-a-cc1101-register-over-spi) for a practical example.
+
 ### `serial` class
 
 The `serial` class provides a low-level interface to hardware UART. The serial GPIOs don't need to be configured in the template.
