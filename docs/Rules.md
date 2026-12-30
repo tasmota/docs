@@ -350,12 +350,11 @@ When the `<if-statement>` is preceded by other Tasmota commands you should use `
   `Power1 off; LedPower on; IF (Mem1==0) Var1 Var1+1; Mem1 1 ENDIF; Delay 10; Power1 on`  
   `Backlog` is implied and is not required (saves rule set buffer space).  
   
-  But not like this:
-   `Power1 off; LedPower on; IF (Mem1==0) Var1 Var1+1; Mem1 1 ENDIF; Delay 10; Power1 on`
+  But not like this, where the list directly follows `DO` instead of being inside an `IF`:  
+  `ON Power2#state=1 DO Power1 off; LedPower on; IF (Mem1==0) Var1 Var1+1; Mem1 1 ENDIF; Delay 10; Power1 on ENDON`  
 
-   You should split it in two lines like:
-   `ON Power2#state=1 DO Power1 off; LedPower on; ENDON`
-   `ON Power2#state=1 DO IF (Mem1==0) Var1 Var1+1; Mem1 1 ENDIF; Delay 10; Power1 on ENDON`
+  You should add `Backlog` like:  
+  `ON Power2#state=1 DO Backlog Power1 off; LedPower on; IF (Mem1==0) Var1 Var1+1; Mem1 1 ENDIF; Delay 10; Power1 on ENDON`  
 
 !!! example
      Rule used to control pressure cooker with a Sonoff S31. Once it is finished cooking, wait for 10 minutes and then shut off the power.
