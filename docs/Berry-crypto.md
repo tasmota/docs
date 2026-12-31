@@ -68,10 +68,11 @@ Encrypt, decrypt and verify, using AES GCM (Galois Counter Mode) with 256 bits k
 
 General Function|Parameters and details
 :---|:---
-init<a class="cmnd" id="aes_gcm_init"></a>|`AES_GCM.init(secret_key:bytes(32), iv:bytes(12)) -> instance`<br>Initialize AES GCM instance with `secret_key` (256 bits) and `iv` (initialization vector or nonce, 96 bits)
+init<a class="cmnd" id="aes_gcm_init"></a>|`AES_GCM.init(secret_key:bytes(32), iv:bytes(12), aad:bytes()) -> instance`<br>Initialize AES GCM instance with `secret_key` (256 bits), `iv` (initialization vector or nonce, 96 bits) and optional `aad` (additional authenticated data). `aad` is authenticated but not encrypted; pass `nil` or omit it when there is no AAD. Pass AAD either here or with `aad()`, not both: an instance created with `aad` raises `value_error` on a later `aad()` call
+aad<a class="cmnd" id="aes_gcm_aad"></a>|`aad(data:bytes()) -> nil`<br>Add additional authenticated data. Can be called multiple times, but only before the first `encrypt`, `decrypt` or `tag` call; `nil` adds nothing. Raises `value_error` if AAD is added after data processing has started, or if the instance was created with `aad` in `init`
 encrypt<a class="cmnd" id="aes_gcm_encrypt"></a>|`encrypt(ciphertext:bytes) -> bytes`<br>Encrypt the ciphertext. Can be called multiple times, the tag is updated accordingly
 decrypt<a class="cmnd" id="aes_gcm_decrypt"></a>|`decrypt(ciphertext:bytes) -> bytes`<br>Decrypt the ciphertext. Can be called multiple times, the tag is updated accordingly
-tag<a class="cmnd" id="aes_gcm_tag"></a>|`tag() -> bytes`<br>Compute the verification tag for the object encrypted or decrypted (128 bits).
+tag<a class="cmnd" id="aes_gcm_tag"></a>|`tag() -> bytes`<br>Compute the verification tag for the object encrypted or decrypted (128 bits). The tag covers both the AAD (if any) and the processed data; compare it with the received tag to verify authenticity. Call `tag()` only once, after the last `encrypt` or `decrypt`: the call finalizes the GCM state, so a second call returns a different value.
 
 Example taken from <https://wizardforcel.gitbooks.io/practical-cryptography-for-developers-book/content/symmetric-key-ciphers/aes-encrypt-decrypt-examples.html>
 
@@ -92,6 +93,28 @@ print(plaintext.asstring())
 tag = aes.tag()
 print(tag == authTag)
 # true
+```
+
+Example with additional authenticated data (AAD). The tag covers the AAD, so decryption only verifies when the AAD matches the one used at encryption. The AAD is `header-v1` here, given as hex. The AAD can also be added with `aes.aad(...)` instead of the constructor argument, as long as it is done before `decrypt`, `encrypt` or `tag`:
+
+``` berry
+import crypto
+
+key = bytes('233f8ce4ac6aa125927ccd98af5750d08c9c61d98a3f5d43cbf096b4caaebe80')
+iv = bytes('2f3849399c60cb04b923bd33265b81c7')
+aad = bytes('6865616465722d7631')   # 'header-v1'
+ciphertext = bytes('1334cd5d487f7f47924187c94424a2079656838e063e5521e7779e441aa513de268550a89917fbfb0492fc')
+received_tag = bytes('e569efa86a5c1687532950b2e4146c48')
+
+# decrypt with the same AAD, then compare the computed tag with the received one
+aes = crypto.AES_GCM(key, iv, aad)
+plaintext = aes.decrypt(ciphertext)
+if aes.tag() == received_tag
+  print(plaintext.asstring())
+  # 'Message for AES-256-GCM + Scrypt encryption'
+else
+  print('authentication failed')
+end
 ```
 
 ### `crypto.AES_CCM` class
