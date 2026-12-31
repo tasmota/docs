@@ -21,6 +21,21 @@
     #define USE_WS2300_WIND_SENSOR    // Add support for Technoline WS2300-15 anemometer
     #endif
     ```
+    Optional wind direction offset (0..15, clockwise in 22.5° steps, see details below)
+    ```arduino
+    #define TX2X_DIR_OFFSET 4         // e.g. 4 = East (90°), 8 = South (180°), 12 = West (270°)
+    ```
+
+Optional wind direction offset:
+
+- Use this if the sensor cannot be mounted pointing North (e.g. wall-mounted). Set to the actual compass direction the sensor's North mark/arrow is pointing to:
+- `0=N (0°), 1=NNE (22.5°), 2=NE (45°), 3=ENE (67.5°), 4=E (90°), 5=ESE (112.5°), 6=SE (135°), 7=SSE (157.5°)`
+- `8=S (180°), 9=SSW (202.5°), 10=SW (225°), 11=WSW (247.5°), 12=W (270°), 13=WNW (292.5°), 14=NW (315°), 15=NNW (337.5°)`
+- Example (sensor North arrow pointing East / 90°):
+
+    ```arduino
+    #define TX2X_DIR_OFFSET 4  // e.g. 4 = East (90°)
+    ```
 
 This setting  compiles Tasmota with sensor statistical values (needs the higher value size of code), which are useful for the wind sensor, since the measured values naturally change very quickly. The values generated in addition to the wind speed and wind direction are:
 
