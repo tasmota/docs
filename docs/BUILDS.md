@@ -114,7 +114,7 @@ Note: the `minimal` variant is not listed as it shouldn't be used outside of the
 | -USE_PCF85363             | -     | - / - | -     | -     | -     | -     |
 | -USE_RX8010               | -     | - / - | -     | -     | -     | -     |
 | -USE_RX8025               | -     | - / - | -     | -     | -     | -     |
-| -USE_RX8030               | -     | - / - | -     | -     | -     | -     |
+| -USE_RX8130               | -     | - / - | -     | -     | -     | -     |
 | USE_SHT                   | -     | - / x | -     | x     | -     | -     |
 | USE_HTU                   | -     | - / x | -     | x     | -     | -     |
 | USE_BMP                   | -     | - / x | -     | x     | -     | -     |
@@ -170,6 +170,7 @@ Note: the `minimal` variant is not listed as it shouldn't be used outside of the
 | USE_TC74                  | -     | - / - | -     | -     | -     | -     |
 | USE_PCA9557               | -     | - / - | -     | -     | -     | -     |
 | USE_TCA9554               | -     | - / - | -     | -     | -     | -     |
+| USE_PCA9538               | -     | - / - | -     | -     | -     | -     |
 | USE_AGS02MA               | -     | - / - | -     | -     | -     | -     |
 |                           |       |       |       |       |       |       |
 | **Feature or Sensor**     | **l** | **t** | **k** | **s** | **i** | **d** | **Remarks**                 |
