@@ -31,7 +31,7 @@ Holding the power button, tapping the up button and then tapping or holding the 
 
 Pressing and releasing the power button and then holding the power button publishes an MQTT Event command. The command is sent once every .75 seconds for as long as the button is held. The MQTT topic is as described above. The MQTT payload is `Trigger#`, where # is 5.
 
-Button presses and holds execute the normal ButtonTopic and Rule processing. If `ButtonTopic` is set and `SetOption61` is 0 or a the button press/hold matches a rule, the button press/hold is ignored by PWM Dimmer. Operations invoked by holding the power button in combination with the up/dowm buttons cannot be overridden by rules. Standard Tasmota multi-press button presses operate as normal.
+Button presses and holds execute the normal ButtonTopic and Rule processing. If `ButtonTopic` is set and `SetOption61` is 0 or a button press/hold matches a rule, the button press/hold is ignored by PWM Dimmer. Operations invoked by holding the power button in combination with the up/down buttons cannot be overridden by rules. Standard Tasmota multi-press button presses operate as normal.
 
 PWM Dimmer uses the Light module to control the PWM. Brightness levels are rescaled to PWM values between the `dimmer_min` and `dimmer_max` values specified with [DimmerRange](Commands.md#dimmerrange). Most LED bulbs do not show a significant difference between PWM value of 1 and PWM value of 100. This results in the lower 10% of the dimmer range having no effect. For best results, `DimmerRange <dimmerMin>` value should be set to the highest value that results in the lowest bulb brightness (Typically in the range of 8 - 18).
 

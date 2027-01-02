@@ -26,7 +26,7 @@ In return, it can even make it easier and substantially faster to rapidly develo
 ### FSM and RISCV ... what?
   
 Currently there are 3 SOC's of the ESP32-family with an included ULP, which are the ESP32, the ESP32S2 and the ESP32S3.  
-New to the game is the ESP32C6 with a so called **LP_CORE** which for simpicity is handled by the ULP module too.  
+New to the game is the ESP32C6 with a so called **LP_CORE** which for simplicity is handled by the ULP module too.  
   
 The oldest one - the ESP32 - features the simplest type, which Espressif names **Finite State Machine** or in short **FSM**. This ULP can only be programmed in assembly.  
 The newer ESP32S2/S3 allow to run the ULP in FSM mode too with some minor additions in the instruction set. They are able ( = should be able in most cases) to use the same assembly source code, but the resulting binaries are not compatible.  
@@ -41,7 +41,7 @@ Bottom line for Tasmota:
 **Every other device** - use ULP/LP in **RISCV** mode  
   
 !!! tip
-    Although the main core of the ESP32C3 uses the RISCV architecure, there is no built in ULP at all. For the upcoming ESP32C6 an integrated ULP was anounced, but no further info is available at the moment. 
+    Although the main core of the ESP32C3 uses the RISCV architecture, there is no built in ULP at all. For the upcoming ESP32C6 an integrated ULP was announced, but no further info is available at the moment. 
   
 ### Limits of the ULP
   
@@ -52,7 +52,7 @@ This was the reason, why for projects like Tasmota it never made sense to includ
 ### Advantages of the ULP
 Besides the possibility to run code in deep sleep and wake up the system, it can also make sense to run the ULP in parallel to the main system.  
 To simplify again:  
-Everything that is critical to precise timing and is somehow portable to ULP, should run better than on the main cores! This includes the internal temperature sensor and the hall sensor. Additionally it can free the main cores of some tasks. It could be demonstrated that the newer LP_CORE is fast enough to controll a WS2812 LED strip using bitbanging.  
+Everything that is critical to precise timing and is somehow portable to ULP, should run better than on the main cores! This includes the internal temperature sensor and the hall sensor. Additionally it can free the main cores of some tasks. It could be demonstrated that the newer LP_CORE is fast enough to control a WS2812 LED strip using bitbanging.  
   
 ### Data exchange between main system and ULP
   

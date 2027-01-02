@@ -137,7 +137,7 @@ Universe|Stored in a new Settings parameter
 
 ## Limitations
 
-The display size is currently limite to 30x30 leds due to RAM and size constraints. It should be possible to go beyond this size with custom builds.
+The display size is currently limited to 30x30 leds due to RAM and size constraints. It should be possible to go beyond this size with custom builds.
 
 The display was only tested with [LED Lab](http://appstore.com/ledlab) from [Christopher Schardt](http://schardt.org)
 

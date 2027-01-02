@@ -42,14 +42,14 @@ Parameters:
 - `[Peer]/Endpoint` (required, IP or domain:port): The hostname or IP of the remote peer, with its port number.<!-- T Default port number is `51820`.--> If a hostname is used, Tasmota resolves it again while the peer is down and reconnects if its IP changed, see [Dynamic DNS endpoint](#dynamic-dns-endpoint).
 - `[Peer]/AllowedIPs` (optional, list of IPv4 ranges): A list of networks in CIDR notation (IP/mask) to be allowed through the tunnel.<!--  Any host (0.0.0.0/0) will be allowed if this parameter is omitted. -->The range `[Interface]/Address` is always added by default to this list.
 - `[Peer]/PersistentKeepalive` (optional, int): Number of seconds between keep-alives sent to the server (by default 0 = none). The recommended value is `25` seconds to help maintain connections through NATs and firewalls by sending periodic packets.
-- `[Tasmota]/Netmask` (optional, IPv4 mask, default `0.0.0.0`): Sets the internal IP mask for the LwIP network interface. Hence all IPs within the mask will be routed to the VPN instead of the default network (Wifi/Eth). If omitted, the default value is `0.0.0.0` which means that all packets are sent to Wireguard and none to the local network. Even if all packets are sent to Wireguard, the acutal packet sent to the VPN server are those listed in `AllowedIPs`, all other packets are discarded. See below for routing.
-- `[Tasmota]/AutoConnect` (optional, int or bool, default `0`): If set to `1` or `true`, Tasmota creates a Wireguard tunnel as soon as a network connection is up, and auto-reconnects if networks goes off and on again. If the connection fails (for example DNS is not yet available after boot), Tasmota retries every 60 seconds. Calling `WGStop` command disables `AutoConnect` until next boot.
+- `[Tasmota]/Netmask` (optional, IPv4 mask, default `0.0.0.0`): Sets the internal IP mask for the LwIP network interface. Hence all IPs within the mask will be routed to the VPN instead of the default network (Wifi/Eth). If omitted, the default value is `0.0.0.0` which means that all packets are sent to Wireguard and none to the local network. Even if all packets are sent to Wireguard, the actual packets sent to the VPN server are those listed in `AllowedIPs`, all other packets are discarded. See below for routing.
+- `[Tasmota]/AutoConnect` (optional, int or bool, default `0`): If set to `1` or `true`, Tasmota creates a Wireguard tunnel as soon as a network connection is up, and auto-reconnects if the network goes off and on again. If the connection fails (for example DNS is not yet available after boot), Tasmota retries every 60 seconds. Calling `WGStop` command disables `AutoConnect` until next boot.
 
 ## Commands
 
 The following commands are added:
 
-- `WGConnect`: establish connection, shows `WG : Wireguard peer UP` when peer is up (i.e. handshake was succesful)
+- `WGConnect`: establish connection, shows `WG : Wireguard peer UP` when peer is up (i.e. handshake was successful)
 - `WGStop`:  stop Wireguard connection, shows `WG : Wireguard peer DOWN` when peer is down. If `AutoConnect` was `true`, `WGStop` sets it to `false` to avoid auto-reconnect (note: configuration is not changed, so `AutoConnect` will be enabled again after a reboot).
 
 ## Dynamic DNS endpoint
@@ -99,7 +99,7 @@ This means that you have to tweak the `[Tasmota]/Netmask` parameter to "cover" a
 
 Currently Wireguard for Tasmota has the following limitations:
 
-- Wireguard VPN is currenlty only tested over Wifi, it has not been tested yet over Ethernet nor dual Eth/Wifi connections.
+- Wireguard VPN is currently only tested over Wifi, it has not been tested yet over Ethernet nor dual Eth/Wifi connections.
 - the `DNS` field is currently ignored; which means that DNS may fail if it uses a DNS relay on your local network that is not reachable by your VPN server
 - you can connect only to **one** peer at a time. Alghough the underlying library could connect to multiple peers, `LwIP` used in Tasmota does not support static routes which would made routing to multiple peers not practical
 - On ESP8266, when a VPN connection is enabled, the Web UI is not reachable anymore. This problem does not occur on ESP32.

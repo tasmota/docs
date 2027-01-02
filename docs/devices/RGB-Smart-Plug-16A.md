@@ -112,7 +112,7 @@ I figured out the pinout for flashing the device:
 
 ## Alternative to disasselmy: Drilling two holes.
 _With all this information at hand it is also possible to drill two simple holes into the case to get to the necessary contact pads.
-I recommend a 6mm drill, carfully drill trough the case at he center of the ledge from the high power side opposite the power button. 
+I recommend a 6mm drill, carefully drill through the case at the center of the ledge from the high power side opposite the power button. 
 See pictures.
 Now you can solder on a few temporary flash cables. Don't forget to pull IO0 to GND to get into flash mode.
 

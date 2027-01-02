@@ -42,4 +42,4 @@ To pair the remote control, hold down any button on the remote control and apply
 
 To unpair the remote control, hold down the unpair button (located on bottom left of RF remote control, the icon looks like a chain link) for 20 seconds until you hear 3 beeps from the controller.
 
-**Note:** It is possible to have multiple ifan03 controllers paired to a single RF remote. If you have multiple ifan03 controllers on the same electircal circuit breaker, you are likely to pair them to the same RF remote if you use breaker to power on the controller while pairing the RF remote.     
+**Note:** It is possible to have multiple ifan03 controllers paired to a single RF remote. If you have multiple ifan03 controllers on the same electrical circuit breaker, you are likely to pair them to the same RF remote if you use breaker to power on the controller while pairing the RF remote.     

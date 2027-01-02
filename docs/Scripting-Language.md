@@ -533,7 +533,7 @@ see example below
   $gc(c array1 array2 "wr" "pwr1" "pwr2" "mo|di|mi|do|fr|sa|so" "Solar feed")
   ```
   
-  you may define more then one chart. The charts id is chart1 ... chartN
+  you may define more than one chart. The charts id is chart1 ... chartN
   
   very customized chart definition:  
   define a chart like above, but add a t to the definition  
@@ -803,7 +803,7 @@ SEL:
 `sml(m 0 bd)` = set SML baud rate of Meter m to bd (baud)  
 `sml(m 1 htxt)` = send SML Hex string htxt as binary to Meter m  
 `sml(-m 1 initstr)` = reinits serial port of Meter m, initstr: "baud:mode" e.g. "9600:8E1", currently only baud and N,E,O are evaluated.    
-`sml(m 2)` = reads serial data received by Meter m into string (if m<0 reads hex values, else asci values)
+`sml(m 2)` = reads serial data received by Meter m into string (if m<0 reads hex values, else ascii values)
 `sml(m 3 hstr)` = inserts SML Hexstring variable hstr as binary to Meter m in Output stream e.g. for special MODBUS cmds, hstr must be a string variable NO string constant   
 `sml[n]` = get value of SML energy register n, if n == 0 then get number of decode lines   
 `smls[m]` = get value of SML meter string info of meter m, if m < 0 gets string representation of numeric value of decode line m, this enables double number resolution.  
@@ -895,7 +895,7 @@ A Tasmota MQTT RESULT message invokes the script's `E` section. Add `print` stat
 `break` exits a section or terminates a `for next` loop  
 `dpx` sets decimal precision to x (0-9)  
 `dpx.y` sets preceding digits to x and decimal precision to y (0-9), the delimiter also sets the decimal point character to . or ,  
-`dp(x y)` sets preceding digits to x and decimal precision to y, the delimter if space sets decimal point character to ., a comma sets the point o comma  
+`dp(x y)` sets preceding digits to x and decimal precision to y, the delimiter if space sets decimal point character to ., a comma sets the point to comma  
 `svars` save permanent vars  
 `delay(x)` pauses x milliseconds (should be as short as possible)  
 `beep(f l)` (ESP32) beeps with a passive piezo beeper. beep(-f 0) attaches PIN f to the beeper, beep(f l) starts a sound with frequency f (Hz) and len l (ms). f=0 stops the sound.  
@@ -1126,12 +1126,12 @@ with http://<ip>/ufs/$<varname>(;<varname2>;...) you may list variables and arra
 `fmd("fname")` make directory fname  
 `frd("fname")` remove directory fname  
 `fra(array fr)` reads array from open file with fr (assumes tab delimited entries)  
-`fwa(array fr (a))` writes array to open file with fr (writes tab delimited entries and line feed at end) the optional a parameter ommits the linefeed for appending arrays
+`fwa(array fr (a))` writes array to open file with fr (writes tab delimited entries and line feed at end) the optional a parameter omits the linefeed for appending arrays
 `fx("fname")` check if file fname exists  
 `fe("fname")` execute script fname (max 2048 bytes, script must start with the '>' character on the first line)  
 `lfw("fname" payload limit)` logs a string (payload) to a file (fname) with size limit (limit)  paylyoad is added to end of file together with a LF character. if file size is exceeded first line of file is removed.   
 `fra(array fr)` reads array from open file with fr (assumes tab delimited entries)  
-`fwa(array fr (a))` writes array to open file with fr (writes tab delimited entries and line feed at end) the optional a parameter ommits the linefeed for appending arrays 
+`fwa(array fr (a))` writes array to open file with fr (writes tab delimited entries and line feed at end) the optional a parameter omits the linefeed for appending arrays 
     
 ### >t ESP32 real Multitasking support
 
@@ -1301,7 +1301,7 @@ remark: the Flash illumination LED is connected to GPIO4
     txt="hello world"
         
     >B
-    ; this section is executed durig boot or on script restart
+    ; this section is executed during boot or on script restart
     print we are booting
     
     >S
@@ -1542,9 +1542,9 @@ remark: the Flash illumination LED is connected to GPIO4
     endif
 
     if time5 {
-    print more then 5 minutes after midnight
+    print more than 5 minutes after midnight
     } else {
-    print less then 5 minutes after midnight
+    print less than 5 minutes after midnight
     }
 
     ; publish abs hum every teleperiod time
@@ -2822,7 +2822,7 @@ start dim level = initial dimmer level after power-up or restart; max 100
     hip=0
     ;total cap
     tcap=0
-    ;remainig cap
+    ;remaining cap
     rcap=0
     ;reserve percent
     rper=0

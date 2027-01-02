@@ -1,4 +1,4 @@
-## Flush Wifi Moduls with latching Relays
+## Flush Wifi Modules with latching Relays
 
 ### V3.1 Relay
 ![](https://user-images.githubusercontent.com/43306023/46289799-61193200-c58a-11e8-93a6-9f4d259c9c54.jpg)
@@ -42,7 +42,7 @@ GPIO16 Relay2 ( High = On)
 
 ![](https://user-images.githubusercontent.com/43306023/46314990-7ca52c80-c5cc-11e8-8e2c-6d355b71aebc.jpg)
 
-The only way to flashing the moduls you must soldering 4 wires to the RX/TX/3V3/GND pins from the ESP. The PCB have no serial pinout connector. For connecting the ground (GND) on a V5.0 Module you can use one of the 2 GND pinout connectors from the PCB. For flashing the moduls enable the flashmode of the ESP, connect PIN4 (GPIO00) to GND.
+The only way to flash the modules is to solder 4 wires to the RX/TX/3V3/GND pins from the ESP. The PCB has no serial pinout connector. For connecting the ground (GND) on a V5.0 Module you can use one of the 2 GND pinout connectors from the PCB. For flashing the modules enable the flashmode of the ESP, connect PIN4 (GPIO00) to GND.
 
 ***
 
@@ -60,7 +60,7 @@ Now you see in device setup
 
 ![](https://pi-gate.net/images/Blackline_Device_Setup.png)  
 
-The output pins of the V5.0 are reversed on the PCB. You must use "out1" for Relay2 and "out2" for Relay1 !!! This is the only way for support both Moduls with Tasmota. (thanks for this Note to Theo Arends)
+The output pins of the V5.0 are reversed on the PCB. You must use "out1" for Relay2 and "out2" for Relay1 !!! This is the only way to support both modules with Tasmota. (thanks for this Note to Theo Arends)
 
 
 

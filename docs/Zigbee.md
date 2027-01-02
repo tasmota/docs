@@ -711,7 +711,7 @@ Low level format is the following: `"<cluster>!<cmd>":"<payload"`
     The command received `"0006!01":""` is Power On (0x01) from On/Off cluster (0x0006) with no payload. It is also translated as `"Power":1`. `"Endpoint":1` tells you from which endpoint the command was sent.
 
 #### Light State Tracking
-Once Z2T receives a command related to a light (Power, Dimmer, Color, ColorTemp), it sends right after a Read command to get the actual state of the light. This is used for Hue Emulation and Alexa support. The final attributes are read betwenn 200ms and 1000ms later, to allow for the light to achieve its target state.
+Once Z2T receives a command related to a light (Power, Dimmer, Color, ColorTemp), it sends right after a Read command to get the actual state of the light. This is used for Hue Emulation and Alexa support. The final attributes are read between 200ms and 1000ms later, to allow for the light to achieve its target state.
 
 !!! example
 
@@ -997,7 +997,7 @@ A pattern is of form: `:<modelid>,<manufecturerid>`. Possible values are:
 
 - "match all", if empty the pattern matches all devices
 - "exact match", if a value is provided, the model or manufacturer value must exactly match
-- "starts with", if a value ends with `*`, any value starting with this value macthes
+- "starts with", if a value ends with `*`, any value starting with this value matches
 
 Example:
 
@@ -1007,7 +1007,7 @@ Pattern|Description
 `:TRADFRI*,`<br>`:SYMFONISK*,`|Matches any device with ModelID starting with `TRADFRI` or `SYMFONISK`
 `:TS0201,_TZ3000_ywagc4rj`|Match only if DeviceID is `TS0201` and ManufacturerID is `_TZ3000_ywagc4rj`
 
-!!! warning  "Only the first succesful match is applied, all subsequent statements are ignored. You may need to adjust the order of files if priority is needed between plugins"
+!!! warning  "Only the first successful match is applied, all subsequent statements are ignored. You may need to adjust the order of files if priority is needed between plugins"
 
 #### Defining a new attribute
 

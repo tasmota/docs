@@ -128,7 +128,7 @@ Since we know (because it's on teleinfo frame) the current contract we can displ
 
 If configuration is left by default (and if you have configured MQTT of course) you will receive a frame each time telemetry happens (menu **configuration -> configure logging -> telemetry period**) which is by default every 5 minutes.
 
-You can check on console, the frame received is sent every 5 minutes under `SENSOR` topic as a JSON string. This frame as all default tasmota fields and also a object ENERGY related to tasmota Energy module.
+You can check on console, the frame received is sent every 5 minutes under `SENSOR` topic as a JSON string. This frame has all default tasmota fields and also an object ENERGY related to tasmota Energy module.
 
 ```
 17:28:45.907 MQT: emoncms/ch2i/factory/denky_D6C0C0/tele/SENSOR = {"Time":"2021-10-26T17:28:45","ENERGY":{"TotalStartTime":"2021-10-25T15:22:04","Total":9098.245,"Yesterday":6822.685,"Today":2275.560,"Period": 9,"Power":170,"Current":1.000,"Load":6},"TIC":{"ADCO":"021528603314","OPTARIF":"HC..","ISOUSC":15,"HCHC":920750,"HCHP":2275560,"PTEC":"HP..","IINST":1,"IMAX":2,"PAPP":170,"HHPHC":"A","MOTDETAT":0},"ESP32":{"Temperature":36.1},"TempUnit":"C"}
@@ -197,8 +197,8 @@ As you can see we now send one full frame every approx 17s, choose your limit de
 
 ### Relevant data
 
-We can also going further, in previous mode, even if we limited the number of frames sent, a complete frame with all data was send. And this is not optimized because some fields in the frame may vary only once or twice a day `PTEC` or even never `ADCO`, `ISOUSC`, ...
-So we indroduced the `Changed` mode where only data changed from one frame to another is sent. To enable this mode, you need to use `EnergyConfig Changed` command from console
+We can also go further, in previous mode, even if we limited the number of frames sent, a complete frame with all data was sent. And this is not optimized because some fields in the frame may vary only once or twice a day `PTEC` or even never `ADCO`, `ISOUSC`, ...
+So we introduced the `Changed` mode where only data changed from one frame to another is sent. To enable this mode, you need to use `EnergyConfig Changed` command from console
 
 ```
 18:28:57.610 CMD: EnergyConfig Changed

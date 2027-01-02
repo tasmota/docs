@@ -114,11 +114,11 @@ In the case when no data is received, it will be display `off`. As the converter
 	When the inverter is working and `off` is displayed, so you have to check your hard- and software setup.
 
 ## Meter Mode
-The Meter Mode can be used to easily build a zero injection solution. When the [export control](#enable-export-control) is enabled in the inverter settings, it requests the momentary grid consumption from an attached meter. This driver emulates the meter and reports back the requested values. Based on this values and the integrated export control algorithm, the inverter can limit the output to only be sufficient to the load, so as to achieve zero injection to the grid.  
+The Meter Mode can be used to easily build a zero injection solution. When the [export control](#enable-export-control) is enabled in the inverter settings, it requests the momentary grid consumption from an attached meter. This driver emulates the meter and reports back the requested values. Based on these values and the integrated export control algorithm, the inverter can limit the output to only be sufficient to the load, so as to achieve zero injection to the grid.  
 
 The grid load consumption can be measured by any device, like a meter, smart meter, etc. and transmitted to the driver. Please consult the [commands](#commands-meter-mode).
 
-The driver automatically detects when the inverter requests the meter mode. Only one mode is possilbe at the same time.
+The driver automatically detects when the inverter requests the meter mode. Only one mode is possible at the same time.
 
 !!! tip
 	To avoid problems, be sure the "normal" mode works completely flawlessly.
@@ -129,7 +129,7 @@ Setting up the inverters export control function can be done via LCD. As an exam
 For more information have a look at the user manual of the inverter.
 
 ### Commands (Meter Mode)
-The meter values can be communicated to the driver via this commands:  
+The meter values can be communicated to the driver via these commands:  
 `EnergyConfig MeterPower` current imported or exported power in W (required)  
 `EnergyConfig MeterImport` imported energy in kWh to be displayed on the inverter (optional)  
 `EnergyConfig MeterExport` exported energy in kWh to be displayed on the inverter (optional)  

@@ -374,12 +374,12 @@ These functions copy `len` bytes from/to `*reg_data` starting at I<sup>2</sup>C 
 ```c++
 void I2cScan(char *devs, unsigned int devs_len)
 ```
-This functions writes a list of I<sup>2</sup>C addresses in use into the string `*dev` with maximum length `devs_len`.
+This function writes a list of I<sup>2</sup>C addresses in use into the string `*dev` with maximum length `devs_len`.
 
 ```c++
 bool I2cDevice(byte addr)
 ```
-This functions checks if the I<sup>2</sup>C address `addr` is in use.
+This function checks if the I<sup>2</sup>C address `addr` is in use.
 
 
 ## Useful pre-processor directives

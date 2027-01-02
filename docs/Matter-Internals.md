@@ -189,7 +189,7 @@ Configuration variables|Description
 :----|:---
 root\_discriminator|as `int`
 root\_passcode|as `int`
-ipv4\_only|(`bool`) advertize only IPv4 addresses (no IPv6)
+ipv4\_only|(`bool`) advertise only IPv4 addresses (no IPv6)
 nextep|(int) next endpoint to be allocated for bridge, start at 51
 
 When commissioning is open, here are the variables used:
@@ -378,7 +378,7 @@ When an attribute's value changed, you need to call the plugin's method<BR>`self
 
 `<fabric_specific>` (bool) is optional and currently ignored and reserved for future use.
 
-The `endpoint_id` argument is optional. If the endpoint is unknown, the message is broadcast to all endpoints that support reading this attributes:<br>`self.attribute_updated(nil, <cluster_id>, <attribute_id>)`
+The `endpoint_id` argument is optional. If the endpoint is unknown, the message is broadcast to all endpoints that support reading this attribute:<br>`self.attribute_updated(nil, <cluster_id>, <attribute_id>)`
 
 More generally, you can use the global method to signal an attribute change from any code:<br>`matter_device.attribute_updated(nil, <cluster_id>, <attribute_id>)`
 

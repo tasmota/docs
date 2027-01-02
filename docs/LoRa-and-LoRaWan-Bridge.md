@@ -23,7 +23,7 @@ Some devices using SX127x are:
 - LilyGo TTGO T3 LoRa32 868MHz ESP32 (SX1276)
 - LilyGo TTGO T-Higrow 868MHz (SX1276)
 - DFRobot FireBeetle Covers LoRa Radio 868MHz (SX1276) or 434MHz (SX1278)
-- M5Stack LoRa868 (uses AI-01 whith SX1276)
+- M5Stack LoRa868 (uses AI-01 with SX1276)
 - Modtronix
  
 Some devices using SX126x are:

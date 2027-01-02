@@ -53,7 +53,7 @@ This board, being a 1-gang switch, only has a single relay - but the PCB is set 
 ### Capacitive Touch IC
 This board uses a dedicated capacitive touch control IC.
 
-Something interesting, that this IC manages touch switching as well a red and blue touch status LEDs for each of the touch pads that it services as the buttons.
+Something interesting, that this IC manages touch switching as well as red and blue touch status LEDs for each of the touch pads that it services as the buttons.
 The IC illuminates a diffuser block over a 'button', indicating:
 * Blue : when Idle - button state is 'OFF'
 * Red+Blue  : when Active - button state is 'ON'

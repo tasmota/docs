@@ -36,7 +36,7 @@ Tasmota provides different ways to configure Domoticz parameters. Choose the met
 
 - Use the webinterface and select **Configuration - Configure Domoticz**:
     1. Configure `Idx 1` to the value read in step 2.i
-- Use MQTT and execute commands (if necessary, replace `tasmota` with unique topic you configured in Initital Configuration, see point 5 [there](Getting-Started.md#initial-configuration)):
+- Use MQTT and execute commands (if necessary, replace `tasmota` with unique topic you configured in Initial Configuration, see point 5 [there](Getting-Started.md#initial-configuration)):
     1. `cmnd/tasmota/DzIdx1` with payload value read in step 2.i
 - Use the serial interface and execute commands:
     1. `DzIdx1` with the value read in step 2.i

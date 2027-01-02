@@ -70,4 +70,4 @@ Examples:
 **Sonoff RM433 Remote**  
 `MQT: tele/tasmota/RESULT = {"Time":"2020-05-27T18:59:06","RfReceived":{"Data":"0x7028D2","Bits":24,"Protocol":1,"Pulse":238}}`
 
-An example of simple hardwere build using an ESP8266 and cheap DollaTek RF componnents similar to STX882 and SRX882, is posted [here](https://github.com/arendst/Tasmota/discussions/25498).  The post also provides custom compiled firmware and a script to use the hardware build as a 433MHz RF Bridge (similar to the Sonoff RF Bridge).
+An example of a simple hardware build using an ESP8266 and cheap DollaTek RF components similar to STX882 and SRX882, is posted [here](https://github.com/arendst/Tasmota/discussions/25498).  The post also provides custom compiled firmware and a script to use the hardware build as a 433MHz RF Bridge (similar to the Sonoff RF Bridge).

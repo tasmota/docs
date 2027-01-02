@@ -375,7 +375,7 @@ General Function|Parameters and details
 :---|:---
 secret_key|`crypto.EC_C25519().secret_key(seed:bytes(32)) -> secret_key:bytes(64)`<br>Computes the secret key given a random private key. As the public key is equal to the last 32 bytes, there is no extra function to get the public key. Example: public_key = secret_key[-32..]
 sign|`crypto.EC_C25519().sign(message:bytes(), secret_key:bytes(64)) -> signature:bytes(64)`<br>Returns the signature of a message, signed with the secret key.
-verify|`crypto.EC_C25519().verify((message:bytes(), signature:bytes(64), public_key:bytes(32) -> bool`<br>Verifies the the given signature of a message with a public key, returns success as boolean.
+verify|`crypto.EC_C25519().verify((message:bytes(), signature:bytes(64), public_key:bytes(32) -> bool`<br>Verifies the given signature of a message with a public key, returns success as boolean.
 
 ``` berry
 import crypto

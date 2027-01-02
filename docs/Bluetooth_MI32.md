@@ -591,7 +591,7 @@ packet-beta
 9-72: "advertisement payload, optionally followed by scan-response data (up to 64 bytes total)"
 ```
 
-The advertisement callback function provides 2 arguments, which are indices of the whole buffer that point to optional parts of the payload. A value of 0 means, this type of of element is not in the payload.
+The advertisement callback function provides 2 arguments, which are indices of the whole buffer that point to optional parts of the payload. A value of 0 means, this type of element is not in the payload.
 1. svc (= service data index) - index of service data in the advertisement buffer
 2. manu (= manufacturer data index) - index of manufacturer data in the advertisement buffer
 
