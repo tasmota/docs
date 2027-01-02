@@ -199,7 +199,7 @@ haspmota.page_show('p3')        # move to page 3
 
 #### additional parsing
 
-HASPmota parses all lines from the file `pages.jsonl`. You can dynamically add new objects as JSON with `haspmota.parse(<json>)`. This functions takes a single json line. It is highly recommended to specify the page id in the json, otherwise the object is added to the current page.
+HASPmota parses all lines from the file `pages.jsonl`. You can dynamically add new objects as JSON with `haspmota.parse(<json>)`. This function takes a single json line. It is highly recommended to specify the page id in the json, otherwise the object is added to the current page.
 
 
 ### Pages
@@ -657,7 +657,7 @@ Attribute name|LVGL equivalent|Details
 `image_recolor_opa`|`style_image_recolor_opa`|Opacity of image recoloring<br>`0`: no recolor<br>`255`: full recolor
 `scale`<br>`scale_x`<br>`scale_y`|`scale`|Zoom value, `256` (default) is no zoom, `128` is half size, `256` is double size<br>`scale_x` and `scale_y` can be used to the scale independently horizontally and vertically (non-uniform scale)
 `angle`|`angle`|Angle of the image, in 1/10th of degrees. Range `0`..`3600`
-`antialias`|`antialias`|`true` (defaul) the transformations are higher quality but slower
+`antialias`|`antialias`|`true` (default) the transformations are higher quality but slower
 
 Example of code to convert an image to `base64`:
 
@@ -1040,7 +1040,7 @@ You must first define a `tabview` object, and add as many as `tab` sub-objects. 
 
 ### `msgbox`
 
-The `msgbox` (message box) object allows to display a pop-up with a text content and one or multiple buttons. The pop-up can be made "modal" (not impemented yet).
+The `msgbox` (message box) object allows to display a pop-up with a text content and one or multiple buttons. The pop-up can be made "modal" (not implemented yet).
 
 ![HASPmota msgbox](_media/lvgl/HASPmota_23.png)
 
@@ -1087,8 +1087,8 @@ Styling attributes can include a 2-digit suffix to indicate which element and wh
 The part indexes are:
 
 - 00 = main part of the object (i.e. the background)
-- 10 = the indicator or needle, highlighting the the current value
-- 20 = the knob which can be used the change the value
+- 10 = the indicator or needle, highlighting the current value
+- 20 = the knob which can be used to change the value
 - 30 = the background of the items/buttons
 - 40 = the items/buttons (not implemented yet)
 - 50 = the selected item

@@ -397,7 +397,7 @@ There are RGB displays that also need an SPI initialisation. in this case specif
 
 `:II`
 
-There are RGB displays that also need an I2C initialisation. in this case specify the Init sequence with :II,BUS,ADDR (BUS = i2c bus nr 1 or 2, ADDR = adress of i2c device)  
+There are RGB displays that also need an I2C initialisation. in this case specify the Init sequence with :II,BUS,ADDR (BUS = i2c bus nr 1 or 2, ADDR = address of i2c device)  
 
 !!! i2c example
 ```haskell
@@ -728,7 +728,7 @@ AF
 
 (`#define USE_UNIVERSAL_TOUCH`)  
 This option allows to add drivers for various touch chips  
-to use this you must ommit the Touch ids in normal display.ini  
+to use this you must omit the Touch ids in normal display.ini  
 instead use these IDs.  
 
 4 sections:  
@@ -754,19 +754,19 @@ result register holds move or compare
 DN = decimal number  
 HN = hex number  
 
-`RD HN` = read one byte  (from bytes adress)  
-`RDM HN DN` = read n bytes (from bytes adress)  
+`RD HN` = read one byte  (from bytes address)  
+`RDM HN DN` = read n bytes (from bytes address)  
 
-`RDW HWN` = read one byte  (from word adress)  
-`RDWM HWN DN` = read n bytes (from word adress)  
+`RDW HWN` = read one byte  (from word address)  
+`RDWM HWN DN` = read n bytes (from word address)  
 
-`RDL HLN` = read one byte  (from 32-bit big-endian adress)  
-`RDLM HLN DN` = read n bytes (from 32-bit big-endian adress)  
+`RDL HLN` = read one byte  (from 32-bit big-endian address)  
+`RDLM HLN DN` = read n bytes (from 32-bit big-endian address)  
 
 If an I2C read fails or returns fewer bytes than requested, the script stops and returns 0 and the array is cleared, so stale data is never reported as a touch.  
 
-`WR HN HN` = write one byte  (to bytes adress)  
-`WRW HWN HN` = write one byte (to word adress)  
+`WR HN HN` = write one byte  (to bytes address)  
+`WRW HWN HN` = write one byte (to word address)  
 
 `CP HN` = compare array[0] with immediate to result  
 `CPM NUM HN1 HN2 HNx` = compare array[0] with NUM immediate numbers to result
@@ -782,7 +782,7 @@ If an I2C read fails or returns fewer bytes than requested, the script stops and
 
 `AND HWN` = and result with immediate HEX WORD to result  
 
-`SCL DWN FLOAT` = scale result by subtracting first paramter and multiplying with second float paramter  
+`SCL DWN FLOAT` = scale result by subtracting first parameter and multiplying with second float parameter  
 
 `LIM DWN` = limit result with immediate word to result  
 

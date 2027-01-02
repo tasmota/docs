@@ -537,7 +537,7 @@ If the geometry is wrong, you will see the following screen and no change is don
 
 ### Measuring user inactivity
 
-LVGL has a notion of screen inactivity, i.e. how long did the user not interact with the screen. This can be use to dim the display or turn it off after a moment of inactivity (like a screen saver). The time is in milliseconds. Full doc here: <https://docs.lvgl.io/8/overview/display.html#inactivity>
+LVGL has a notion of screen inactivity, i.e. how long did the user not interact with the screen. This can be used to dim the display or turn it off after a moment of inactivity (like a screen saver). The time is in milliseconds. Full doc here: <https://docs.lvgl.io/8/overview/display.html#inactivity>
 
 ```berry
 # time of inactivity in ms

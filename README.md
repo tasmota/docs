@@ -38,7 +38,7 @@ Use strict markdown syntax. See [Markdown Cheatsheet](https://www.markdownguide.
 
 #### Marker Highlight
 
-If you want higlight text with marker style yellow enclose it in `== ==`. [More details...](https://squidfunk.github.io/mkdocs-material/extensions/pymdown/#magiclink)
+If you want highlight text with marker style yellow enclose it in `== ==`. [More details...](https://squidfunk.github.io/mkdocs-material/extensions/pymdown/#magiclink)
 
 #### Tabs
 

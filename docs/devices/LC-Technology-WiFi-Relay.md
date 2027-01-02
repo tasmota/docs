@@ -90,7 +90,7 @@ Be careful as when you press the wrong button afterwards you again change modes 
 Again, go to the main menu and try toggling the relays. Should they still not work continue below.
 
 ### Configuring the Nuvoton N76E003AT20
-Newer versions of the board use the Nuvoton N76E003AT20 as its host microcontroller similary to the LC Technology WiFi Relay X2. This microcontroller requires a special configuration for it to start listening to serial commands.
+Newer versions of the board use the Nuvoton N76E003AT20 as its host microcontroller similarly to the LC Technology WiFi Relay X2. This microcontroller requires a special configuration for it to start listening to serial commands.
 We need to add a new rule that sends this configuration to the N76E003AT20.
 However, if we combine this with our rule for turning on and off the relays, the rule gets too big and won't be accepted. We thus split it up into two rules.
 ```

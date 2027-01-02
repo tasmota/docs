@@ -2,7 +2,7 @@
 
 ??? tip "This feature is included only in `tasmota32` and `tasmota-zbbridge` binaries" 
 
-Starting with version 10.0.0.4, TLS now support dual mode, depending of the value of `SetOption132`:
+Starting with version 10.0.0.4, TLS now supports dual mode, depending on the value of `SetOption132`:
 
 - `SetOption132 0` (default): the server's identity is checked against pre-defined Certificate Authorities. There is no further configuration needed. Tasmota includes the following CAs:
   - [Let's Encrypt ISRG Root X1](https://letsencrypt.org/certificates/), RSA 4096 bits SHA 256, valid until 20300604, starting with Tasmota version 13.4.1.2

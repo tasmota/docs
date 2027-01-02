@@ -21,7 +21,7 @@ Download binaries from:
 
 ## .gz binaries
 
-!!! failure "Gzipped binaries can be used **only** once you've upgraded to atleast Tasmota 8.2"
+!!! failure "Gzipped binaries can be used **only** once you've upgraded to at least Tasmota 8.2"
     Trying to upgrade with a gzipped binary using versions older than 8.2 will fail.
 
 Tasmota 8.2 introduced upgrading using gzipped binaries which are smaller in size and will likely skip the intermediary minimal build installation. This makes the upgrade process faster and straightforward. 

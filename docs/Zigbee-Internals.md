@@ -30,7 +30,7 @@ Same frame with a delay in the interrupt handler, and mistakenly read 0xFF:
 
 ![Frame 0xFE incorrectly read to 0xFF](_media/zigbee/Serial_ko.png)
 
-TasmotaSerial has been improved to allow receiving a train of bytes withtout any disruption.
+TasmotaSerial has been improved to allow receiving a train of bytes without any disruption.
 
 CC2530 generally sends all the bytes one after the other for a single ZNP message (up to 250 bytes). Instead of giving back control after the first byte, the TasmotaSerial interrupt handler continues to monitor the serial RX line for the next 4 bits and checks whether a new start bit arrived. It avoids any error after the first byte was received.
 

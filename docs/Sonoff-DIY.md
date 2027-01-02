@@ -283,7 +283,7 @@ Once the firmware upload completes and the device restarts, the usual `tasmota-x
 !!! note
     **_Some users have reported that upgrading via web OTA from `tasmota-wifiman.bin` to another binary has resulted in an unresponsive device which has required a wired flash to recover._**  
     
-4. Once the desired firmware is on the device, continue the regular Tasmota setup process. Use the the appropriate Template from the [repository](https://templates.blakadder.com/) to assign the device components to the GPIO pins. For example, the  [Sonoff Mini template](https://templates.blakadder.com/sonoff_mini.html) assigns these GPIO:
+4. Once the desired firmware is on the device, continue the regular Tasmota setup process. Use the appropriate Template from the [repository](https://templates.blakadder.com/) to assign the device components to the GPIO pins. For example, the  [Sonoff Mini template](https://templates.blakadder.com/sonoff_mini.html) assigns these GPIO:
 
    GPIO | Tasmota Component | Device Function
    --: | :--: | :--:

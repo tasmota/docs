@@ -50,7 +50,7 @@ Commands must be kept one command per line and they will be executed sequentiall
 
 ### display.bat
 
-Stores data that will be displayed at every boot, similar to the DisplayText commands in rules trigger at `System#Init` (as long as you have a display driver initializated).
+Stores data that will be displayed at every boot, similar to the DisplayText commands in rules trigger at `System#Init` (as long as you have a display driver initialized).
 
 !!! example
     ```
